@@ -13,7 +13,7 @@ description: A 15.6-second 4:5 piece styled as a studio dashboard: a red headlin
 - Published on source: 2026-10-22
 - Reference aspect: 4:5 (1440×1728)
 - Technologies named by the source: Remotion
-- Creator's public prompt length: about 114 words (not reproduced here)
+- Creator's public prompt length: about 118 words (not reproduced here)
 - Popularity rank on source library: #150
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.

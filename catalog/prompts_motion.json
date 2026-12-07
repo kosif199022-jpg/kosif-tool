@@ -472,7 +472,7 @@
     "model": null,
     "effort": null,
     "tech": [],
-    "source_prompt_words": 108,
+    "source_prompt_words": 112,
     "listed": true,
     "skill": "styles/pm-lexnlin-0ae84a/SKILL.md",
     "playbooks": [
@@ -3368,7 +3368,7 @@
     "model": "Opus 5.5",
     "effort": "Max",
     "tech": [],
-    "source_prompt_words": 79,
+    "source_prompt_words": 83,
     "listed": true,
     "skill": "styles/pm-buildfastwithai-53234e/SKILL.md",
     "playbooks": [
@@ -4812,7 +4812,7 @@
       "Lottie",
       "Remotion"
     ],
-    "source_prompt_words": 123,
+    "source_prompt_words": 127,
     "listed": true,
     "skill": "styles/pm-thegreatest-sv-f33d62/SKILL.md",
     "playbooks": [
@@ -8810,7 +8810,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 114,
+    "source_prompt_words": 118,
     "listed": true,
     "skill": "styles/pm-beamnxw-6d4fc1/SKILL.md",
     "playbooks": [
@@ -9056,7 +9056,7 @@
     "model": null,
     "effort": null,
     "tech": [],
-    "source_prompt_words": 117,
+    "source_prompt_words": 121,
     "listed": true,
     "skill": "styles/pm-scenario-gg-4fd21d/SKILL.md",
     "playbooks": [
@@ -9301,7 +9301,7 @@
     "model": "Opus 5.5",
     "effort": "Max",
     "tech": [],
-    "source_prompt_words": 93,
+    "source_prompt_words": 97,
     "listed": true,
     "skill": "styles/pm-lexnlin-6161a6/SKILL.md",
     "playbooks": [
@@ -10219,7 +10219,7 @@
     "model": "Opus 5.5",
     "effort": "Max",
     "tech": [],
-    "source_prompt_words": 97,
+    "source_prompt_words": 101,
     "listed": true,
     "skill": "styles/pm-jake11moran-a269c4/SKILL.md",
     "playbooks": [
@@ -10947,7 +10947,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 106,
+    "source_prompt_words": 110,
     "listed": true,
     "skill": "styles/pm-anthonyriera-9b1b2a/SKILL.md",
     "playbooks": [
@@ -13044,7 +13044,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 107,
+    "source_prompt_words": 111,
     "listed": true,
     "skill": "styles/pm-le0xet-da422b/SKILL.md",
     "playbooks": [
@@ -13106,7 +13106,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 117,
+    "source_prompt_words": 121,
     "listed": true,
     "skill": "styles/pm-slash1sol-b35cb1/SKILL.md",
     "playbooks": [
@@ -13174,7 +13174,7 @@
       "HTML",
       "SVG"
     ],
-    "source_prompt_words": 107,
+    "source_prompt_words": 111,
     "listed": true,
     "skill": "styles/pm-kirillk-web3-af21f3/SKILL.md",
     "playbooks": [
@@ -13239,7 +13239,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 111,
+    "source_prompt_words": 115,
     "listed": true,
     "skill": "styles/pm-francescoinweb3-bd5267/SKILL.md",
     "playbooks": [
@@ -13300,7 +13300,7 @@
     "model": null,
     "effort": null,
     "tech": [],
-    "source_prompt_words": 103,
+    "source_prompt_words": 107,
     "listed": true,
     "skill": "styles/pm-y0urdumble-f06276/SKILL.md",
     "playbooks": [
@@ -13363,7 +13363,7 @@
     "model": null,
     "effort": null,
     "tech": [],
-    "source_prompt_words": 94,
+    "source_prompt_words": 98,
     "listed": true,
     "skill": "styles/pm-davidgmi-01-fd5257/SKILL.md",
     "playbooks": [
@@ -13429,7 +13429,7 @@
     "model": null,
     "effort": null,
     "tech": [],
-    "source_prompt_words": 103,
+    "source_prompt_words": 107,
     "listed": true,
     "skill": "styles/pm-e1genqq-0af11c/SKILL.md",
     "playbooks": [
@@ -13493,7 +13493,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 100,
+    "source_prompt_words": 104,
     "listed": true,
     "skill": "styles/pm-yarad-ai-8a2c4c/SKILL.md",
     "playbooks": [
@@ -13558,7 +13558,7 @@
       "Remotion",
       "Three.js"
     ],
-    "source_prompt_words": 108,
+    "source_prompt_words": 112,
     "listed": true,
     "skill": "styles/pm-e1genqq-bedd90/SKILL.md",
     "playbooks": [
@@ -13622,7 +13622,7 @@
     "tech": [
       "Remotion"
     ],
-    "source_prompt_words": 114,
+    "source_prompt_words": 118,
     "listed": true,
     "skill": "styles/pm-bonsaixbt-7e98df/SKILL.md",
     "playbooks": [

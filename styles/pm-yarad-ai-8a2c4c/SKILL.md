@@ -13,7 +13,7 @@ description: A 20 s 4:5 dark developer-UI piece: a fixed white-and-violet headli
 - Published on source: 2026-10-24
 - Reference aspect: 4:5 (1080×1334)
 - Technologies named by the source: Remotion
-- Creator's public prompt length: about 100 words (not reproduced here)
+- Creator's public prompt length: about 104 words (not reproduced here)
 - Popularity rank on source library: #232
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
