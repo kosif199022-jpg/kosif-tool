@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+</head>
+<body>
+<title>كتالوج القطع</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@600;800&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work catalog for trade buyers, crafted and calm
+   IDEA a parts ledger inked by hand: each part family has its own pen drawing, each aisle its own watercolour
+   PICTURE the part itself: real photos where we have them, otherwise the Living Pen drawing the part family live
+   COLOUR white paper, navy ink #14213d, gold nib #c9a227, pigment washes (ultramarine, rose, green, yellow)
+   TYPE Noto Kufi Arabic for heads, IBM Plex Sans Arabic / Plex Sans for text, Plex Mono for part numbers; title set by the pen engine
+   LAYOUT laptop: finder band, category ribbon, card grid + sticky basket; phone: search, finder, cards, basket dock */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1422);--paper:light-dark(#f7f3ea,#151d30);--ink:light-dark(#14213d,#eef1f8);--soft:light-dark(#4f5a78,#a9b2c8);--line:light-dark(#e6e0d3,#26304a);--card:light-dark(#ffffff,#131b2d);--navy:light-dark(#14213d,#f6f1e6);--onnavy:light-dark(#ffffff,#14213d);--gold:#c9a227;--A:light-dark(#3346c9,#8a98ff);--B:light-dark(#c2185b,#ff7fae);--C:light-dark(#1f7a3d,#6fd394);--D:light-dark(#a87b00,#f2c94c);--X:light-dark(#6b6b6b,#a0a0a0);--ok:light-dark(#1f7a3d,#6fd394);--wait:light-dark(#8a6a00,#e8c65a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+html[lang=en] body{font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;direction:ltr;unicode-bidi:isolate}
+.wrap{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1440px;margin:0 auto}
+header.top{background:var(--paper);border-bottom:1px solid var(--line);padding-block:20px 18px}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px}
+.brand{position:relative;width:min(300px,58vw);aspect-ratio:810/199}
+.brand .wash{position:absolute;inset:-24% -8%;background:url(img/hero.webp) center/100% 100% no-repeat;mix-blend-mode:multiply;opacity:.5;border-radius:40px}
+.brand img{position:absolute;inset:0;width:100%;height:100%}
+.brand .t-light{display:none}
+:root[data-theme=dark] .brand .wash{mix-blend-mode:screen;opacity:.22}:root[data-theme=dark] .brand .t-ink{display:none}:root[data-theme=dark] .brand .t-light{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .brand .wash{mix-blend-mode:screen;opacity:.22}:root:not([data-theme=light]) .brand .t-ink{display:none}:root:not([data-theme=light]) .brand .t-light{display:block}}
+.brand.write img{animation:write 1.9s cubic-bezier(.55,.1,.3,1) both}
+@keyframes write{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.hd h1{font:800 clamp(22px,2.6vw,32px)/1.2 "Noto Kufi Arabic","IBM Plex Sans",sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.hd p{margin:0;color:var(--soft);font-size:15px;max-width:60ch}
+.tools{display:flex;gap:8px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;line-height:1.25}
+.stat b{display:block;font:700 clamp(18px,2vw,24px) "IBM Plex Mono",monospace;direction:ltr;text-align:start}
+html[dir=rtl] .stat b{text-align:right}
+.stat span{font-size:13px;color:var(--soft)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px}
+body::before{content:"";position:fixed;inset:0 0 auto 0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+.bar .in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center}
+.sbox{display:flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--navy);border-radius:16px;padding:0 14px;height:54px}
+.sbox svg{flex:none;opacity:.7}
+.sbox input{flex:1;border:0;outline:0;background:transparent;font-size:17px;height:100%}
+.sbox .x{border:0;background:none;cursor:pointer;font-size:20px;padding:6px;color:var(--soft)}
+select.sel{height:54px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 12px;font-size:15px;max-width:220px}
+.finder{padding-block:16px 4px}
+.cats{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+.cat{display:grid;justify-items:center;gap:4px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:8px 4px 10px;cursor:pointer;text-align:center;font-size:13px;font-weight:600;line-height:1.25}
+.cat canvas{width:64px;height:64px}
+.cat small{font:500 11px "IBM Plex Mono";color:var(--soft)}
+.cat[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy);background:var(--paper)}
+@media(max-width:1100px){.cats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:600px){.cats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.cat{flex:0 0 96px;scroll-snap-align:start}}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:12px 0 2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;cursor:pointer;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--onnavy);border-color:var(--navy)}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--z)}
+main.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,410px);gap:24px;padding-block:14px 120px}
+@media(max-width:1020px){main.grid{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+.count{font-size:14px;color:var(--soft);margin:0 0 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.card{display:grid;grid-template-rows:auto 1fr auto;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--navy);transform:translateY(-2px)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--paper);display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;background:#fff}
+.ph canvas{width:62%;height:82%}
+.ph .badge{position:absolute;top:8px;inset-inline-start:8px}
+.ph .lc{position:absolute;bottom:8px;inset-inline-end:8px;font:700 15px "IBM Plex Mono";background:var(--card);border-radius:10px;padding:2px 8px;direction:ltr;border:2px solid var(--z)}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+.badge.req{background:color-mix(in srgb,var(--wait) 14%,var(--card));color:var(--wait);border-color:color-mix(in srgb,var(--wait) 40%,transparent)}
+.cb{padding:10px 12px 4px;display:grid;gap:3px;align-content:start}
+.cb h3{margin:0;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cb .pn{font:600 14px "IBM Plex Mono";direction:ltr;text-align:start}
+html[dir=rtl] .cb .pn{text-align:right}
+.cb .fit{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.cf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px 12px}
+.cf .code{font:500 12px "IBM Plex Mono";color:var(--soft)}
+.tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;background:color-mix(in srgb,var(--gold) 22%,transparent)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:44px;height:44px;padding:0 14px;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--navy);color:var(--onnavy);border-color:var(--navy)}
+.btn.sm{height:38px;min-width:38px;padding:0 10px;font-size:14px}
+.btn:hover{border-color:var(--navy)}
+.step{display:inline-flex;align-items:center;border:1px solid var(--navy);border-radius:12px;overflow:hidden;height:38px}
+.step button{border:0;background:none;width:34px;height:100%;cursor:pointer;font-size:17px}
+.step input{width:36px;text-align:center;border:0;background:none;font:700 15px "IBM Plex Mono";padding:0}
+.more{margin:18px auto 0;display:flex}
+.empty{padding:40px 16px;text-align:center;color:var(--soft);grid-column:1/-1}
+.side{position:sticky;top:96px;align-self:start;max-height:calc(100svh - 112px)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;display:grid;gap:10px;max-height:calc(100svh - 112px);overflow:auto}
+.panel h2{font:800 18px "Noto Kufi Arabic","IBM Plex Sans",sans-serif;margin:0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fld{display:grid;gap:4px;font-size:13px;color:var(--soft)}
+.fld input,.fld textarea{height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--bg);font-size:16px;color:var(--ink)}
+.fld textarea{height:64px;padding:8px 12px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.fig{position:relative;width:100%;height:clamp(240px,36svh,420px);background:var(--paper);border-radius:14px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.fig .hint{position:absolute;inset:auto 0 10px 0;text-align:center;font-size:13px;color:var(--soft);pointer-events:none}
+.pl{display:grid;gap:0}
+.pr{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
+.pr .th{width:44px;height:44px;border-radius:10px;background:var(--paper);overflow:hidden;display:grid;place-items:center;font:700 12px "IBM Plex Mono";color:#fff}
+.pr .th img{width:100%;height:100%;object-fit:cover}
+.pr .nm{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.pr .nm small{display:block;color:var(--soft)}
+.pr.done{opacity:.45}.pr.done .nm{text-decoration:line-through}
+.chk{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:none;cursor:pointer}
+.pr.done .chk{background:var(--ok);border-color:var(--ok);color:#fff}
+.pfoot{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.prog{flex:1 1 100%;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ok)}
+.dock{position:fixed;inset:auto 0 0 0;z-index:40;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:none}
+@media(max-width:1020px){.dock{display:block}}
+.dock button{width:100%;height:56px;border-radius:18px;border:0;background:var(--navy);color:var(--onnavy);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 6px 20px rgba(0,0,0,.18);cursor:pointer}
+.dock b{background:var(--gold);color:#14213d;border-radius:999px;padding:0 10px;font-family:"IBM Plex Mono"}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(10,15,30,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--bg);width:min(980px,100%);max-height:94svh;overflow:auto;border-radius:24px 24px 0 0;padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+@media(min-width:800px){.sheet{align-items:center}.sheet>div{border-radius:24px;padding:22px}}
+.sh-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sh-h h2{font:800 clamp(20px,2.6vw,28px)/1.3 "Noto Kufi Arabic","IBM Plex Sans",sans-serif;margin:0;overflow-wrap:anywhere}
+.pd{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:720px){.pd{grid-template-columns:minmax(0,1fr)}}
+.gal{position:relative;aspect-ratio:1;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid;place-items:center}
+.gal img{width:100%;height:100%;object-fit:contain}
+.gal canvas{width:76%;height:76%}
+.gal .cap{position:absolute;inset:auto 0 10px 0;text-align:center;font-size:12px;color:var(--soft)}
+:root[data-theme=dark] .gal:has(canvas){background:var(--paper)}
+.facts{display:grid;gap:14px;align-content:start}
+.bigpn{font:700 clamp(22px,3vw,30px) "IBM Plex Mono";direction:ltr;text-align:start}
+html[dir=rtl] .bigpn{text-align:right}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;font-size:15px;margin:0}
+.kv dt{color:var(--soft)}.kv dd{margin:0;overflow-wrap:anywhere}
+.nums{display:flex;flex-wrap:wrap;gap:6px}
+.nums button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:3px 8px;font:500 13px "IBM Plex Mono";cursor:pointer;direction:ltr}
+.nums button:hover{border-color:var(--navy)}
+.sec{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+.sec h3{margin:0;font-size:16px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.xt{width:100%;border-collapse:collapse;font-size:14px}
+.xt td{border-bottom:1px dashed var(--line);padding:5px 4px;vertical-align:top}
+.xt td:first-child{font-weight:700;white-space:nowrap;width:1%}
+.xwrap{max-height:280px;overflow:auto}
+.xf{height:38px;border:1px solid var(--line);border-radius:10px;padding:0 10px;background:var(--bg);width:min(220px,100%);font-size:15px}
+.rel{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.rel button{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;align-items:center;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:6px;cursor:pointer;font-size:13px}
+.rel .th{width:44px;height:44px;border-radius:8px;background:var(--paper);overflow:hidden}
+.rel .th img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:var(--onnavy);padding:10px 18px;border-radius:12px;z-index:90;font-size:15px;max-width:90vw}
+.loading{padding:60px 16px;text-align:center;color:var(--soft);grid-column:1/-1}
+.note{font-size:13px;color:var(--soft)}
+mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;border-radius:3px}
+footer{border-top:1px solid var(--line);background:var(--paper);padding-block:22px 120px;font-size:14px;color:var(--soft)}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.staffbar{background:var(--navy);color:var(--onnavy);font-size:14px;padding-block:6px}
+.staffbar .in{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.staffbar button{background:none;border:1px solid currentColor;color:inherit;border-radius:8px;padding:2px 10px;cursor:pointer}
+@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr) auto}.hd .sub{grid-column:1/-1;order:3}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .in{grid-template-columns:minmax(0,1fr) auto}#fMake{grid-column:1/-1;max-width:none;height:44px;order:3}#fStock{height:44px}.sbox{height:50px}}
+@media(max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cb h3{font-size:14px}.cf{flex-wrap:wrap}.cf .code{display:none}}
+@media(prefers-reduced-motion:reduce){.brand.write img{animation:none}.card{transition:none}}
+.count{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}.count .xlb{margin-inline-start:auto}
+</style>
+
+<div class="staffbar wrap" id="staffbar" hidden><div class="in"><span id="t-staffon"></span><button id="staffOff"></button></div></div>
+<header class="top wrap">
+  <div class="in">
+    <div class="hd">
+      <div class="brand" id="brand"><div class="wash"></div><img class="t-ink" src="img/title-ink.webp" alt=""><img class="t-light" src="img/title-light.webp" alt=""></div>
+      <div class="sub"><h1 data-t="h1"></h1><p data-t="lede"></p></div>
+      <div class="tools"><button class="btn sm" id="langBtn" aria-label="Language">EN</button></div>
+    </div>
+    <div class="stats"><div class="stat"><b id="stN">…</b><span data-t="sN"></span></div><div class="stat"><b id="stS">…</b><span data-t="sS"></span></div><div class="stat"><b id="stX">…</b><span data-t="sX"></span></div><div class="stat"><b id="stP">…</b><span data-t="sP"></span></div></div>
+  </div>
+</header>
+
+<div class="bar wrap">
+  <div class="in">
+    <form class="sbox" id="sform" role="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" autocomplete="off" enterkeyhint="search" aria-label="search">
+      <button type="button" class="x" id="qx" aria-label="clear" hidden>✕</button>
+    </form>
+    <select class="sel" id="fMake" aria-label="make"></select>
+    <button class="btn" id="fStock" aria-pressed="false" data-t="onlyStock"></button>
+  </div>
+</div>
+
+<section class="finder wrap"><div class="in"><div class="cats" id="cats"></div><div class="chips" id="models"></div></div></section>
+
+<main class="grid wrap in">
+  <section>
+    <p class="count"><span id="cnt"></span><span id="upd" class="note"></span><button class="btn sm xlb" data-xl="list" title="Excel">⬇ Excel</button></p>
+    <div class="cards" id="list"><div class="loading" id="ld"></div></div>
+    <button class="btn more" id="more" hidden data-t="more"></button>
+  </section>
+  <aside class="side" id="side"></aside>
+</main>
+
+<footer class="wrap"><div class="in"><span data-t="foot1"></span><span data-t="foot2"></span></div></footer>
+<div class="dock" id="dock"><button id="dockBtn"><span id="dockL"></span><b id="dockN">0</b></button></div>
+
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const fmt = (n) => Number(n).toLocaleString('en-US');
+const normA = (s) => String(s || '').toLowerCase().replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/[ً-ٟـ]/g, '');
+const cmp = (s) => normA(s).replace(/[^a-z0-9ء-ي]/g, '');
+const store = {get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+let toastT = 0;
+function toast(m) { let t = $('.toast'); if (!t) { t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); } t.textContent = m; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { t.hidden = true; }, 2400); }
+
+/* ---------- words ---------- */
+const TX = {
+  ar: {h1: 'كتالوج قطع السيارات الأوروبية', lede: 'ابحث برقم القطعة أو الرقم الأصلي أو رقم أي ماركة بديلة، واختار السيارة والقسم، وابعت طلب عرض السعر في دقيقة.', sN: 'قطعة في الكتالوج', sS: 'متوفرة دلوقتي', sX: 'قطعة ليها بدائل', sP: 'ماركة بديلة', onlyStock: 'المتوفر بس', more: 'اعرض أكتر', q: 'رقم القطعة، الرقم الأصلي، البديل، أو اسم القطعة', allMakes: 'كل الماركات', allModels: 'كل الموديلات', loading: 'بنحمّل الكتالوج…', results: 'نتيجة', featured: 'مختارات من الكتالوج: القطع المصورة والمتوفرة الأول', inStock: 'متوفر', onReq: 'حسب الطلب', add: '+ للطلب', quote: 'طلب عرض سعر', pick: 'فاتورة التجميع', company: 'اسم الشركة', person: 'اسم المسؤول', phone: 'رقم التواصل', notes: 'ملاحظات (رقم الشاصي VIN مثلاً)', send: 'ابعت الطلب واتساب', copy: 'انسخ الطلب', clear: 'طلب جديد', sure: 'متأكد؟ دوس تاني', emptyQ: 'ضيف قطع بزرار «+ للطلب»، وابعت الطلب كله مرة واحدة.', items: 'قطعة', qty: 'العدد', partNo: 'رقم القطعة', code: 'كود الكتالوج', type: 'النوع', brand: 'الماركة', make: 'السيارة', models: 'الموديلات', fits: 'بتركب على', oe: 'الأرقام الأصلية', xref: 'البدائل من الماركات التانية', xf: 'دوّر في البدائل', similar: 'قطع شبهها', share: 'انسخ لينك القطعة', linkCopied: 'اتنسخ اللينك', copied: 'اتنسخ الطلب', noCopy: 'النسخ مش متاح هنا، استخدم واتساب', added: 'اتضافت للطلب', none: 'مالقيناش حاجة بالكلام ده. جرّب رقم القطعة من غير مسافات، أو جزء من الاسم.', photoNote: 'صورة حقيقية للقطعة', drawNote: 'رسم هندسي بالقلم لنوع القطعة، مش صورة القطعة نفسها', foot1: 'الأرقام الأصلية للمرجعية. اتأكد من رقم الشاصي (VIN) قبل الطلب.', foot2: 'التوفر حسب آخر تحديث للمخزون', alt: 'لقيته في البدائل', staffOn: 'وضع الموظفين: فاتورة التجميع بخريطة المشوار شغالة', staffOff: 'اقفل وضع الموظفين', where: 'الموقع', ask: 'اسأل المخزن', done: 'اتجمعت', of: 'من', newPick: 'فاتورة جديدة', reqTitle: 'طلب عرض سعر', withPhoto: 'بصورة', other: 'أخرى', xl: 'Excel', xlDone: 'اتحفظ ملف Excel', xlFail: 'معرفناش نجهّز الملف، جرّب تاني'},
+  en: {h1: 'European Car Parts Catalog', lede: 'Search by part number, OE number or any cross-reference brand, narrow by vehicle and family, and send a quote request in a minute.', sN: 'parts listed', sS: 'in stock now', sX: 'with cross-references', sP: 'alternative brands', onlyStock: 'In stock only', more: 'Show more', q: 'Part no., OE no., cross-reference or part name', allMakes: 'All makes', allModels: 'All models', loading: 'Loading the catalog…', results: 'results', featured: 'Featured: photographed and in-stock parts first', inStock: 'In stock', onReq: 'On request', add: '+ Quote', quote: 'Quote request', pick: 'Picking list', company: 'Company', person: 'Contact person', phone: 'Phone', notes: 'Notes (e.g. VIN)', send: 'Send via WhatsApp', copy: 'Copy request', clear: 'New request', sure: 'Sure? Tap again', emptyQ: 'Add parts with “+ Quote”, then send the whole request at once.', items: 'parts', qty: 'Qty', partNo: 'Part number', code: 'Catalog code', type: 'Type', brand: 'Brand', make: 'Make', models: 'Models', fits: 'Fits', oe: 'OE numbers', xref: 'Cross-references', xf: 'Filter cross-references', similar: 'Similar parts', share: 'Copy part link', linkCopied: 'Link copied', copied: 'Request copied', noCopy: 'Copy is not available here, use WhatsApp', added: 'Added to the request', none: 'Nothing found. Try the part number without spaces, or part of the name.', photoNote: 'Real photo of this part', drawNote: 'Technical pen drawing of the part type, not a photo of this part', foot1: 'OE numbers are for reference. Confirm with the VIN before ordering.', foot2: 'Availability as of the last stock update', alt: 'Matched a cross-reference', staffOn: 'Staff mode: picking list with the walking route is on', staffOff: 'Leave staff mode', where: 'Location', ask: 'Ask the store', done: 'picked', of: 'of', newPick: 'New list', reqTitle: 'Quote request', withPhoto: 'with photo', other: 'Other', xl: 'Excel', xlDone: 'Excel file saved', xlFail: 'Could not build the file, try again'}
+};
+const CATS = [['filters', 'الفلاتر', 'Filters'], ['brakes', 'الفرامل', 'Brakes'], ['cooling', 'التبريد', 'Cooling'], ['ac', 'التكييف', 'A/C'], ['susp', 'العفشة والدركسون', 'Suspension & steering'], ['engine', 'المحرك', 'Engine'], ['trans', 'القير', 'Transmission'], ['elec', 'الكهرباء والحساسات', 'Electrical & sensors'], ['body', 'البودي والإضاءة', 'Body & lights'], ['other', 'قطع تانية', 'Other parts']];
+const MAKES = {'001': ['أودي / فولكس', 'Audi / VW'], '002': ['بنتلي', 'Bentley'], '003': ['بي إم دبليو', 'BMW'], '004': ['مرسيدس', 'Mercedes-Benz'], '005': ['بورش', 'Porsche'], '006': ['لاند روفر / جاكوار', 'Land Rover / Jaguar'], '007': ['قير ZF', 'ZF transmission'], '008': ['أخرى', 'Other']};
+let LANG = store.get('ec-lang', 'ar');
+const T = (k) => (TX[LANG] && TX[LANG][k]) || TX.ar[k] || k;
+const catName = (id) => { const c = CATS.find((x) => x[0] === id); return c ? (LANG === 'en' ? c[2] : c[1]) : ''; };
+const makeName = (g) => MAKES[g] ? MAKES[g][LANG === 'en' ? 1 : 0] : '';
+
+/* ---------- data ---------- */
+const ZONES = ['A', 'B', 'C', 'D'];
+const zc = (z) => `var(--${ZONES.includes(z) ? z : 'X'})`;
+let ITEMS = [], BY = new Map(), XH = null, XB = null, META = {}, PICS = {t: {}, f: {}}, STAFF = null, LOCS = {};
+const STAFFMODE = () => !!store.get('ec-staff', false);
+function parseLoc(s) { const u = String(s || '').toUpperCase(), out = [], re = /([A-Z])\s*(\d{1,3})/g; let m; while ((m = re.exec(u))) out.push({z: m[1], n: +m[2]}); return out; }
+function prep(r) {
+  const it = {code: r[0], name: r[1], g: r[2], cat: r[3], type: r[4], brand: r[5], pn: r[6], oe: r[7], stock: r[8], models: r[9] || [], fit: r[10] || [], model: r[11] || '', link: r[12] || []};
+  it.h = normA([it.name, it.type, it.brand, it.model, it.models.join(' '), makeName(it.g), MAKES[it.g] ? MAKES[it.g].join(' ') : '', CATS.find((c) => c[0] === it.cat)?.slice(1).join(' ')].join(' '));
+  it.pnc = cmp(it.pn);
+  it.k = ' ' + [it.code, it.pnc, cmp(it.name)].concat(String(it.oe).split(' ').map(cmp)).join(' ') + ' ';
+  it.locs = []; it.loc = ''; it.z = '';
+  return it;
+}
+function applyLocs() { for (const it of ITEMS) { const l = LOCS[it.code]; it.loc = l ? l[0] : ''; it.locs = parseLoc(it.loc); it.z = it.locs.length ? (ZONES.includes(it.locs[0].z) ? it.locs[0].z : 'X') : ''; if (it.loc && !it._lk) { it._lk = 1; it.k += it.locs.map((x) => (x.z + x.n).toLowerCase()).join(' ') + ' '; } } }
+const PUBLIC_PHOTOS = false; /* third-party product photos: shown only in staff mode until the owner confirms the rights */
+const photosOn = () => PUBLIC_PHOTOS || STAFFMODE();
+const thumb = (code) => (photosOn() && PICS.t[code]) || '';
+let picsP = null; const loadPics = () => picsP || (picsP = getJSON('data/thumbs.json').then((p) => { PICS = p; }).catch(() => {}));
+
+/* ---------- search ---------- */
+const S = {q: '', cat: '', make: '', model: '', stock: false, shown: 48, res: []};
+function search() {
+  const terms = normA(S.q).trim().split(/\s+/).filter(Boolean).map((t) => ({t, c: cmp(t), code: /[0-9]/.test(t) || /^[a-z0-9.\-\/]+$/.test(t)}));
+  const out = [];
+  for (const it of ITEMS) {
+    if (S.cat && it.cat !== S.cat) continue;
+    if (S.make && it.g !== S.make) continue;
+    if (S.model && !it.models.includes(S.model)) continue;
+    if (S.stock && !it.stock) continue;
+    let score = terms.length ? 3 : 4, ok = true, alt = false;
+    for (const x of terms) {
+      let hit = false;
+      if (x.code && x.c) {
+        const i = it.k.indexOf(x.c);
+        if (i >= 0) { hit = true; if (it.code === x.c || it.pnc === x.c) score = Math.min(score, 0); else if (it.k.indexOf(' ' + x.c + ' ') >= 0) score = Math.min(score, 0.5); else if (it.k[i - 1] === ' ') score = Math.min(score, 1); else score = Math.min(score, 2); }
+        else if (XH && x.c.length >= 4) { const xs = XH.get(it.code); if (xs) { if (xs.indexOf(' ' + x.c + ' ') >= 0) { hit = true; alt = true; score = Math.min(score, 1.5); } else if (xs.indexOf(x.c) >= 0) { hit = true; alt = true; score = Math.min(score, 2.8); } } }
+      }
+      if (!hit && it.h.indexOf(x.t) >= 0) { hit = true; score = Math.min(score, 2); }
+      if (!hit) { ok = false; break; }
+    }
+    if (ok) out.push({it, score, alt});
+  }
+  const rank = (it) => (thumb(it.code) ? 0 : 2) + (it.stock ? 0 : 1);
+  out.sort((a, b) => a.score - b.score || rank(a.it) - rank(b.it));
+  S.res = out; S.shown = 48; renderList();
+}
+function hl(text) {
+  const ts = normA(S.q).trim().split(/\s+/).filter((t) => t.length > 1 && !/[0-9]/.test(t));
+  if (!ts.length) return esc(text);
+  const n = normA(text), marks = [];
+  for (const t of ts) { const i = n.indexOf(t); if (i >= 0) marks.push([i, i + t.length]); }
+  if (!marks.length || n.length !== text.length) return esc(text);
+  marks.sort((a, b) => b[0] - a[0]); const parts = []; let last = text.length;
+  for (const [a, b] of marks) { if (b > last) continue; parts.unshift(esc(text.slice(b, last))); parts.unshift('<mark>' + esc(text.slice(a, b)) + '</mark>'); last = a; }
+  return esc(text.slice(0, last)) + parts.join('');
+}
+function addCtl(it) {
+  const p = basket.items.find((x) => x.c === it.code);
+  return p ? `<span class="step" data-c="${esc(it.code)}"><button data-a="inc" aria-label="+">+</button><input class="mono" data-a="q" value="${p.q}" inputmode="numeric" aria-label="${T('qty')}"><button data-a="dec" aria-label="-">−</button></span>`
+    : `<button class="btn pri sm" data-a="add" data-c="${esc(it.code)}">${T('add')}</button>`;
+}
+const stockBadge = (it) => `<span class="badge${it.stock ? '' : ' req'}">${it.stock ? T('inStock') : T('onReq')}</span>`;
+function cardHtml(r) {
+  const it = r.it, th = thumb(it.code), st = STAFFMODE();
+  const fit = [makeName(it.g), it.models.slice(0, 4).join(' · ')].filter(Boolean).join(' — ');
+  return `<article class="card" data-c="${esc(it.code)}"><div class="ph">${th ? `<img loading="lazy" src="${th}" alt="">` : `<canvas class="ic" data-cat="${esc(it.cat)}" data-p="${plateOf(it)}" width="140" height="140"></canvas>`}<span class="badge${it.stock ? '' : ' req'}">${it.stock ? T('inStock') : T('onReq')}</span>${it.loc ? `<span class="lc" style="--z:${zc(it.z)}">${esc(it.locs[0] ? it.locs[0].z + it.locs[0].n : it.loc)}</span>` : ''}</div>
+  <div class="cb"><h3>${hl(it.name)}</h3>${it.pn ? `<div class="pn">${esc(it.pn)}</div>` : ''}${fit ? `<div class="fit">${esc(fit)}</div>` : ''}${r.alt ? `<div><span class="tag">${T('alt')}</span></div>` : ''}</div>
+  <div class="cf"><span class="code mono">${esc(it.code)}</span><span class="add">${addCtl(it)}</span></div></article>`;
+}
+function renderList() {
+  const L = $('#list'), r = S.res, any = S.q || S.cat || S.make || S.model || S.stock;
+  $('#cnt').textContent = any ? `${fmt(r.length)} ${T('results')}` : T('featured');
+  if (!r.length) { L.innerHTML = `<div class="empty"><b>${T('none')}</b></div>`; $('#more').hidden = true; return; }
+  L.innerHTML = r.slice(0, S.shown).map(cardHtml).join('');
+  $('#more').hidden = r.length <= S.shown;
+  drawIcons(L);
+}
+function refreshCard(code) { document.querySelectorAll(`[data-c="${CSS.escape(code)}"] .add, .add[data-c="${CSS.escape(code)}"]`).forEach((el) => { const it = BY.get(code); if (it) el.innerHTML = addCtl(it); }); }
+
+/* ---------- Living Pen, ported to the browser ----------
+   centripetal Catmull-Rom (science/curves.py), minimum-jerk easing (science/gait.py),
+   swept qalam nib at 45° (tools.Qalam + render.py), drawing order by kind then nearest neighbour (plan.order),
+   and stroke timing with pen-up travel and lift pauses (plan.timeline). */
+const PEN = {
+  minJerk: (s) => { s = Math.min(Math.max(s, 0), 1); return 10 * s ** 3 - 15 * s ** 4 + 6 * s ** 5; },
+  catmull(pts, k = 10) {
+    if (pts.length < 3) return pts.slice();
+    const p = [pts[0], ...pts, pts[pts.length - 1]], out = [];
+    const tj = (t, a, b) => t + Math.max(Math.hypot(b[0] - a[0], b[1] - a[1]), 1e-9) ** 0.5;
+    for (let i = 1; i < p.length - 2; i++) {
+      const [p0, p1, p2, p3] = [p[i - 1], p[i], p[i + 1], p[i + 2]];
+      const t0 = 0, t1 = tj(t0, p0, p1), t2 = tj(t1, p1, p2), t3 = tj(t2, p2, p3);
+      for (let j = 0; j < k; j++) {
+        const t = t1 + (t2 - t1) * j / k, L = (a, b, ta, tb) => [((tb - t) * a[0] + (t - ta) * b[0]) / (tb - ta), ((tb - t) * a[1] + (t - ta) * b[1]) / (tb - ta)];
+        const a1 = L(p0, p1, t0, t1), a2 = L(p1, p2, t1, t2), a3 = L(p2, p3, t2, t3), b1 = L(a1, a2, t0, t2), b2 = L(a2, a3, t1, t3);
+        out.push(L(b1, b2, t1, t2));
+      }
+    }
+    out.push(pts[pts.length - 1]); return out;
+  },
+  len(pts) { let s = 0; for (let i = 1; i < pts.length; i++) s += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return s; },
+  timeline(strokes, speed = 700, upSpeed = 6000, lift = 0.012) {
+    let t = 0, prev = null;
+    for (const s of strokes) {
+      if (prev) t += lift + Math.hypot(s.pts[0][0] - prev[0], s.pts[0][1] - prev[1]) / upSpeed;
+      s.len = PEN.len(s.pts); s.t0 = t; s.t1 = t + s.len / (s.speed || speed) + (s.hold || 0); t = s.t1; prev = s.pts[s.pts.length - 1];
+    }
+    return t;
+  },
+  /* swept nib: quad between consecutive nib positions, the line nib rotated to `angle` */
+  nib(ctx, pts, upto, width, color, angle = 45) {
+    const a = angle * Math.PI / 180, ax = Math.cos(a), ay = Math.sin(a);
+    ctx.fillStyle = color; ctx.strokeStyle = color; ctx.lineWidth = Math.max(1, width * .16); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    let acc = 0; const total = PEN.len(pts);
+    ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]);
+    for (let i = 1; i < pts.length; i++) {
+      const p = pts[i - 1], q = pts[i], d = Math.hypot(q[0] - p[0], q[1] - p[1]);
+      if (acc >= upto) break;
+      const f = Math.min(1, (upto - acc) / (d || 1)), r = [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+      const pr = (s) => 0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, Math.max(0, s / total)));
+      const h0 = width / 2 * pr(acc), h1 = width / 2 * pr(acc + d * f);
+      ctx.save(); ctx.beginPath();
+      ctx.moveTo(p[0] - ax * h0, p[1] - ay * h0); ctx.lineTo(p[0] + ax * h0, p[1] + ay * h0); ctx.lineTo(r[0] + ax * h1, r[1] + ay * h1); ctx.lineTo(r[0] - ax * h1, r[1] - ay * h1); ctx.closePath(); ctx.fill(); ctx.restore();
+      ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(r[0], r[1]); ctx.stroke();
+      acc += d;
+    }
+  },
+  wobble(a, b, seed, amp = 0.9) { let s = seed; const rnd = () => (s = s * 16807 % 2147483647) / 2147483647 - .5; const n = Math.max(2, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 22)), out = []; for (let i = 0; i <= n; i++) { const f = i / n; out.push([a[0] + (b[0] - a[0]) * f + (i && i < n ? rnd() * amp * 2 : 0), a[1] + (b[1] - a[1]) * f + (i && i < n ? rnd() * amp * 2 : 0)]); } return out; }
+};
+
+/* ---------- the warehouse plan (approximate, built from the location codes) ---------- */
+const W = 360, H = 500, TOP = 26, BOT = 440, DOOR = [180, 488], OTHER = [306, 476];
+const AX = {A: 304, B: 228, C: 152, D: 76};
+let MAXN = {A: 60, B: 60, C: 70, D: 90};
+function rackPt(z, n) { if (!AX[z]) return {x: OTHER[0], y: OTHER[1], side: 0, z: 'X', other: true}; const y = 52 + (Math.min(n, MAXN[z]) - 1) / Math.max(1, MAXN[z] - 1) * (BOT - 72); return {x: AX[z], y, side: n % 2 ? -1 : 1, z}; }
+function walkPath(a, b) {
+  if (a.door) return [[DOOR[0], DOOR[1]], [DOOR[0], BOT + 10], [b.x, BOT + 10], [b.x, b.y]];
+  if (a.x === b.x && !a.other) return [[a.x, a.y], [b.x, b.y]];
+  const ct = (a.y - TOP) + (b.y - TOP), cb = (BOT + 10 - a.y) + (BOT + 10 - b.y), yE = b.other || a.other || cb <= ct ? BOT + 10 : TOP;
+  return [[a.x, a.y], [a.x, yE], [b.x, yE], [b.x, b.y]];
+}
+const walkCost = (a, b) => PEN.len(walkPath(a, b));
+function route(stops) {
+  /* plan.order rule: nearest neighbour from where the pen is, then a 2-opt pass on walking distance */
+  let pen = {door: true, x: DOOR[0], y: DOOR[1]}; const left = stops.slice(), out = [];
+  while (left.length) { let bi = 0, bd = Infinity; left.forEach((s, i) => { const d = walkCost(pen, s.p); if (d < bd) { bd = d; bi = i; } }); pen = left[bi].p; out.push(left.splice(bi, 1)[0]); }
+  const tot = (r) => r.reduce((acc, s, i) => acc + walkCost(i ? r[i - 1].p : {door: true}, s.p), 0);
+  let best = tot(out), improved = true, guard = 0;
+  while (improved && guard++ < 40) { improved = false; for (let i = 0; i < out.length - 1; i++) for (let j = i + 1; j < out.length; j++) { const c = out.slice(0, i).concat(out.slice(i, j + 1).reverse(), out.slice(j + 1)); const v = tot(c); if (v + 0.5 < best) { best = v; out.splice(0, out.length, ...c); improved = true; } } }
+  return out;
+}
+function mapDraw(canvas, stops, opts = {}) {
+  const fig = canvas.parentElement, dpr = Math.min(2, devicePixelRatio || 1);
+  let probe = fig.querySelector('.probe'); if (!probe) { probe = document.createElement('i'); probe.className = 'probe'; probe.hidden = true; fig.appendChild(probe); }
+  const col = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color || '#14213d'; }; const cs = {col};
+  const ink = col('--ink'), soft = col('--soft');
+  const strokes = [];
+  /* construction: the aisles' shelf lines; outline: rack marks; accent: the walk */
+  let seed = 7;
+  for (const z of ZONES) for (const s of [-1, 1]) strokes.push({kind: 0, pts: PEN.wobble([AX[z] + s * 16, 40], [AX[z] + s * 16, BOT - 6], seed += 13), w: 3.2, color: ink, speed: 3600});
+  strokes.push({kind: 0, pts: PEN.wobble([18, BOT + 30], [W - 18, BOT + 30], 91), w: 2.4, color: soft, speed: 3600});
+  for (const z of ZONES) for (let n = 10; n < MAXN[z]; n += 10) { const p = rackPt(z, n); strokes.push({kind: 1, pts: [[AX[z] - 22, p.y], [AX[z] - 12, p.y]], w: 1.6, color: soft, speed: 900, label: [AX[z] - 30, p.y, String(n)]}); }
+  const rt = opts.route || [];
+  let pen = {door: true}; const walk = [];
+  rt.forEach((s, i) => { const seg = walkPath(pen, s.p); walk.push(...(walk.length ? seg.slice(1) : seg)); pen = s.p; s.at = walk.length - 1; });
+  { const seen = new Map(); rt.forEach((s) => { const k = Math.round(s.p.x + s.p.side * 16) + ',' + Math.round(s.p.y / 8); s.dup = seen.get(k) || 0; seen.set(k, s.dup + 1); }); }
+  let routeStroke = null;
+  if (walk.length > 1) { const pts = PEN.catmull(walk, 12); routeStroke = {kind: 2, pts, w: 5.5, color: col('--gold') || '#c9a227', speed: Math.max(520, PEN.len(pts) / 2.4)}; strokes.push(routeStroke); }
+  strokes.sort((a, b) => a.kind - b.kind);
+  const total = PEN.timeline(strokes);
+  /* stop times: when the route stroke reaches each stop's own point */
+  if (routeStroke) rt.forEach((s) => { let best = 0, bd = Infinity, acc = 0; const pts = routeStroke.pts; for (let i = 0; i < pts.length; i++) { if (i) acc += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); const d = Math.hypot(pts[i][0] - s.p.x, pts[i][1] - s.p.y); if (d < bd) { bd = d; best = acc; } } s.reach = routeStroke.t0 + best / routeStroke.len * (routeStroke.t1 - routeStroke.t0); });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || opts.instant;
+  let start = 0, raf = canvas._raf; if (raf) cancelAnimationFrame(raf);
+  function frame(now) {
+    const r = canvas.getBoundingClientRect(); if (!r.width) return;
+    if (canvas.width !== Math.round(r.width * dpr)) { canvas.width = Math.round(r.width * dpr); canvas.height = Math.round(r.height * dpr); }
+    const sc = Math.min(r.width / W, r.height / H), ox = (r.width - W * sc) / 2, oy = (r.height - H * sc) / 2;
+    const ctx = canvas.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, r.width, r.height); ctx.translate(ox, oy); ctx.scale(sc, sc);
+    if (!start) start = now; const t = reduce || canvas._done ? total + 9 : (now - start) / 1000;
+    /* aisle washes and letters */
+    for (const z of ZONES) { ctx.globalAlpha = Math.min(1, t * 1.5) * .9; const img = WCI[z]; if (img && img.complete && img.naturalWidth) ctx.drawImage(img, AX[z] - 34, 2, 68, 42); ctx.globalAlpha = 1; ctx.fillStyle = ink; ctx.font = '700 18px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(z, AX[z], 30); }
+    for (const s of strokes) { if (t < s.t0) continue; const f = PEN.minJerk((t - s.t0) / Math.max(.001, s.t1 - s.t0)); PEN.nib(ctx, s.pts, f * s.len, s.w, s.color); if (s.label && f > .99) { ctx.fillStyle = soft; ctx.font = '500 10px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(s.label[2], s.label[0] - 6, s.label[1] + 3); } }
+    ctx.fillStyle = soft; ctx.font = '600 12px "IBM Plex Sans Arabic", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('الباب', DOOR[0], H - 2);
+    ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(DOOR[0], DOOR[1] - 8, 4, 0, 7); ctx.fill();
+    if (rt.some((s) => s.p.other)) { ctx.strokeStyle = soft; ctx.setLineDash([4, 4]); ctx.strokeRect(OTHER[0] - 40, OTHER[1] - 16, 80, 30); ctx.setLineDash([]); ctx.fillStyle = soft; ctx.font = '600 10px "IBM Plex Sans Arabic"'; ctx.fillText('رفوف تانية', OTHER[0], OTHER[1] + 26); }
+    rt.forEach((s, i) => { if (s.reach == null || t < s.reach) return; const g = Math.min(1, (t - s.reach) / .35), e = PEN.minJerk(g), cx = s.p.x + s.p.side * 16, cy = s.p.y + (s.dup || 0) * 15, rr = 11 * (0.6 + 0.4 * e);
+      ctx.globalAlpha = .28 * e; ctx.fillStyle = zc2(s.p.z, cs); ctx.beginPath(); ctx.arc(cx, cy, rr * 1.9, 0, 7); ctx.fill(); ctx.globalAlpha = e; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+      ctx.fillStyle = '#fff'; ctx.font = '700 11px "IBM Plex Mono", monospace'; ctx.textAlign = 'center'; ctx.fillText(String(i + 1), cx, cy + 4);
+      if (rt.length === 1) { ctx.fillStyle = ink; ctx.font = '700 15px "IBM Plex Mono", monospace'; ctx.textAlign = s.p.side > 0 ? 'left' : 'right'; ctx.fillText(s.label, cx + s.p.side * 18, cy + 5); } });
+    if (t < total + .6) canvas._raf = requestAnimationFrame(frame); else { canvas._done = true; canvas._raf = 0; }
+  }
+  canvas._done = false; canvas._frame = frame;
+  canvas._raf = requestAnimationFrame(frame);
+  if (!canvas._ro) { canvas._ro = new ResizeObserver(() => { if (canvas._done) requestAnimationFrame(canvas._frame); }); canvas._ro.observe(fig); }
+}
+const WCI = {}; for (const z of ZONES) { const im = new Image(); im.src = `img/z${z}.webp`; WCI[z] = im; }
+function zc2(z, cs) { return cs.col('--' + (ZONES.includes(z) ? z : 'X')); }
+
+
+/* ---------- part-family drawings, inked by the Living Pen nib ---------- */
+const circ = (cx, cy, r, a0 = 0, a1 = Math.PI * 2, n = 40) => Array.from({length: n + 1}, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+const ell = (cx, cy, rx, ry, a0 = 0, a1 = Math.PI * 2, n = 36) => Array.from({length: n + 1}, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)]; });
+const ln = (...p) => p;
+const ICON = {
+  filters: () => [ell(50, 22, 24, 8), ln([26, 22], [26, 78]), ln([74, 22], [74, 78]), ell(50, 78, 24, 8, 0, Math.PI), ...[34, 42, 50, 58, 66].map((x) => ln([x, 30], [x, 84 - Math.abs(50 - x) * .25])), ell(50, 22, 8, 3)],
+  brakes: () => [circ(50, 50, 38), circ(50, 50, 15), ...[0, 1, 2, 3, 4].map((i) => circ(50 + 24 * Math.cos(i * 1.2566), 50 + 24 * Math.sin(i * 1.2566), 3, 0, 6.3, 12)), ln([78, 22], [92, 40], [92, 62], [78, 80])],
+  cooling: () => [ln([14, 20], [86, 20], [86, 30], [14, 30], [14, 20]), ln([14, 70], [86, 70], [86, 80], [14, 80], [14, 70]), ...[22, 32, 42, 52, 62, 72, 80].map((x) => ln([x, 30], [x, 70])), ln([86, 25], [96, 25]), ln([14, 75], [4, 75])],
+  ac: () => [circ(30, 50, 20), circ(30, 50, 7), ln([48, 34], [88, 34], [88, 66], [48, 66]), ln([60, 34], [60, 24], [72, 24], [72, 34]), ln([56, 50], [80, 50])],
+  susp: () => [ln([16, 74], [52, 26], [86, 66], [16, 74]), circ(16, 74, 8), circ(52, 26, 9), circ(86, 66, 8), circ(52, 26, 3, 0, 6.3, 12)],
+  engine: () => [circ(28, 62, 18), circ(72, 34, 14), ln([12, 58], [60, 22]), ln([44, 70], [86, 40]), circ(28, 62, 5, 0, 6.3, 14), circ(72, 34, 4, 0, 6.3, 14)],
+  trans: () => { const g = []; for (let i = 0; i <= 48; i++) { const a = i / 48 * Math.PI * 2, r = i % 4 < 2 ? 38 : 30; g.push([50 + r * Math.cos(a), 50 + r * Math.sin(a)]); } return [g, circ(50, 50, 12)]; },
+  elec: () => [circ(50, 50, 38), ln([56, 16], [36, 54], [54, 54], [42, 86])],
+  body: () => [ln([6, 66], [12, 50], [30, 44], [42, 30], [70, 30], [84, 46], [94, 50], [94, 66]), ln([6, 66], [18, 66]), ln([38, 66], [66, 66]), ln([86, 66], [94, 66]), circ(28, 66, 10, Math.PI, Math.PI * 2, 20), circ(76, 66, 10, Math.PI, Math.PI * 2, 20), ln([46, 34], [46, 46]), ln([34, 46], [86, 46])],
+  other: () => [ln(...Array.from({length: 7}, (_, i) => [50 + 34 * Math.cos(i * Math.PI / 3 + Math.PI / 6), 50 + 34 * Math.sin(i * Math.PI / 3 + Math.PI / 6)])), circ(50, 50, 14)]
+};
+const ICOL = {filters: 'D', brakes: 'B', cooling: 'A', ac: 'A', susp: 'C', engine: 'B', trans: 'C', elec: 'D', body: 'A', other: 'X'};
+const drawn = new WeakSet();
+/* ---------- technical plates: isometric pen drawings per part type (living-pen Ching rules + white-rose stroke schedule) ---------- */
+let PLATES = null;
+const platesP = getJSON('data/plates.json').then((d) => { PLATES = d; }).catch(() => {});
+const PTYPE = {'Control arm': 'arm', 'Arm / link': 'arm', 'Brake disc': 'disc', 'Brake pads': 'pads', 'Stabilizer link': 'link', 'Engine mount': 'mount', 'Radiator': 'radiator', 'Water pump': 'pump', 'Control arm bushing': 'bushing', 'Bushing': 'bushing', 'Bushing / seal': 'bushing', 'Coolant hose': 'hose', 'Hose': 'hose', 'Breather hose': 'hose', 'AC compressor': 'compressor', 'Air filter': 'airfilter', 'Shock absorber': 'shock', 'Cooler': 'cooler', 'Oil cooler': 'cooler', 'Transmission oil cooler': 'cooler', 'AC condenser': 'cooler', 'Cabin filter': 'cabin', 'Brake wear sensor': 'sensor_wear', 'Coolant expansion tank': 'tank', 'Expansion tank': 'tank', 'Expansion tank cap': 'tank', 'Oil filter': 'oilfilter', 'Filter': 'oilfilter', 'Transmission filter': 'oilfilter', 'Transmission mount': 'tmount', 'Differential mount': 'tmount', 'Strut mount': 'mount', 'Thermostat': 'thermostat', 'Gasket': 'gasket', 'Tie rod': 'tierod', 'Drive belt': 'belt', 'Camshaft adjuster': 'gear', 'Valve cover': 'valvecover', 'Tensioner': 'tensioner', 'Elbow / connector': 'pipe', 'Flange': 'pipe', 'Pipe': 'pipe', 'Sensor': 'sensor', 'Oil seal': 'seal', 'Spark plug': 'plug', 'Ignition coil': 'coil', 'Fuel pump': 'fuelpump', 'Belt pulley': 'pulley', 'Pulley': 'pulley', 'Cooling fan': 'fan', 'Crankcase breather valve': 'sensor', 'Oil filter housing': 'housing', 'Wiper blades': 'wiper', 'Battery': 'battery', 'Bonnet gas strut': 'strut', 'Injector': 'injector', 'Wheel bearing': 'bearing', 'Transmission oil': 'tank', 'Oil pan': 'valvecover'};
+const PWORD = [[/فحمات|فحمة|تيل/, 'pads'], [/هوب|ديسك/, 'disc'], [/حساس\s*فحم/, 'sensor_wear'], [/مقص|عظمة|عضمة|ذراع\s*تحكم/, 'arm'], [/مسمار\s*توازن|عمود\s*توازن|توازن/, 'link'], [/كرسي\s*(?:ماكينة|مكينة|محرك)/, 'mount'], [/كرسي\s*(?:قير|دفرنس)|كرسي/, 'tmount'], [/مبرد|كوندنسر|مكثف|ثلاجة/, 'cooler'], [/رديتر/, 'radiator'], [/طرمبة\s*(?:ماء|موية|مويه)/, 'pump'], [/طرمبة\s*بنزين/, 'fuelpump'], [/طرمبة/, 'pump'], [/بوش|جلدة|ربلة|ربل/, 'bushing'], [/^لي\b|\sلي\b|خرطوم/, 'hose'], [/كمبروسر|كمبرسور/, 'compressor'], [/فلتر\s*(?:مكيف|هواية|داخلي)/, 'cabin'], [/فلتر\s*هواء/, 'airfilter'], [/فلتر/, 'oilfilter'], [/مساعد\s*(?:كبوت|شنطة|باب)|اسطب|اصطب/, 'strut'], [/مساعد/, 'shock'], [/قربة/, 'tank'], [/بلف\s*حرارة|ثرموستات|ترموستات/, 'thermostat'], [/وجه|جوان|حشوة/, 'gasket'], [/دركسيون|عكس|راس\s*ذراع/, 'tierod'], [/سير/, 'belt'], [/بكرة/, 'pulley'], [/شداد/, 'tensioner'], [/بواجي|بوجي|شمعة/, 'plug'], [/كويل/, 'coil'], [/حساس/, 'sensor'], [/بطارية/, 'battery'], [/مساحات|مساحة/, 'wiper'], [/رمان|رولمان/, 'bearing'], [/بخاخ/, 'injector'], [/ماسورة|كوع|فلنجة|شكمان/, 'pipe'], [/صوفة|سيل|زيق/, 'seal'], [/غطاء\s*(?:بلوف|مكينة|ماكينة)|كفر\s*بلوف|كرتير/, 'valvecover'], [/كفر|علبة/, 'housing'], [/مروحة|هواية/, 'fan'], [/دينمو|سلف/, 'compressor'], [/تيربو|تربو/, 'turbo'], [/جنط/, 'rim'], [/مرايا|مراية/, 'mirror'], [/كشاف|اسطب\s*خلفي|فانوس|ليت/, 'lamp'], [/شبك/, 'grille'], [/صدام|رفرف|ديكور|بطانة|باب|كبوت|لحية|حماية|خشم/, 'bumper'], [/مسمار|صامولة|برغي|هوك/, 'bolt'], [/ترس|دودة/, 'gear'], [/بستم|بيستون/, 'piston']];
+const PCAT = {filters: 'oilfilter', brakes: 'disc', cooling: 'radiator', ac: 'compressor', susp: 'shock', engine: 'piston', trans: 'gear', elec: 'sensor', body: 'bumper', other: 'bolt'};
+function plateOf(it) {
+  if (it._pl) return it._pl;
+  let k = PTYPE[it.type];
+  if (!k) for (const [re, v] of PWORD) if (re.test(it.name)) { k = v; break; }
+  return (it._pl = k || PCAT[it.cat] || 'bolt');
+}
+function drawPlate(cv, key, cat, animate, dur) {
+  const pl = PLATES && PLATES[key]; if (!pl) return false;
+  let probe = cv.parentElement.querySelector('.probe'); if (!probe) { probe = document.createElement('i'); probe.className = 'probe'; probe.hidden = true; cv.parentElement.appendChild(probe); }
+  const col = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+  const ink = col('--ink'), wash = col('--' + (ICOL[cat] || 'X')), paper = col('--paper'), soft = col('--soft');
+  const dpr = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(), w = Math.max(40, r.width), h = Math.max(40, r.height);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const sc = Math.min(w, h) / 120, ctx = cv.getContext('2d'), small = Math.min(w, h) < 90;
+  const WD = {h: 2.4, m: 1.45, l: .75, c: .6}, AL = {h: 1, m: 1, l: .7, c: .3};
+  const poly = (a) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 2) ctx.lineTo(a[i], a[i + 1]); };
+  const lens = new Map(); const segLen = (a) => { let L = 0; for (let i = 2; i < a.length; i += 2) L += Math.hypot(a[i] - a[i - 2], a[i + 1] - a[i - 1]); return L; };
+  for (const g of pl.g) { g.t0 = Math.min(...g.s.map((s) => s[1])); for (const s of g.s) if (!lens.has(s)) lens.set(s, segLen(s[3])); }
+  const part = (a, L) => { ctx.beginPath(); ctx.moveTo(a[0], a[1]); let acc = 0; for (let i = 2; i < a.length; i += 2) { const d = Math.hypot(a[i] - a[i - 2], a[i + 1] - a[i - 1]); if (acc + d >= L) { const f = (L - acc) / (d || 1); ctx.lineTo(a[i - 2] + (a[i] - a[i - 2]) * f, a[i - 1] + (a[i + 1] - a[i - 1]) * f); return; } acc += d; ctx.lineTo(a[i], a[i + 1]); } };
+  const reduce = !animate || matchMedia('(prefers-reduced-motion: reduce)').matches; let st = 0;
+  const frame = (now) => {
+    if (!st) st = now; const t = reduce ? 1.01 : (now - st) / 1000 / dur;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate((w - 120 * sc) / 2, (h - 120 * sc) / 2); ctx.scale(sc, sc);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    if (pl.sh.length > 4) { ctx.globalAlpha = .13 * Math.min(1, Math.max(0, (t - .55) / .35)); ctx.fillStyle = soft; poly(pl.sh); ctx.fill(); ctx.globalAlpha = 1; }
+    for (const g of pl.g) {
+      if (t < g.t0) continue;
+      if (g.f) { ctx.fillStyle = paper; poly(g.f); ctx.fill(); if (g.h) { ctx.globalAlpha = .28 * Math.min(1, (t - g.t0) / .3); ctx.fillStyle = wash; ctx.fill(); ctx.globalAlpha = 1; } }
+      for (const s of g.s) {
+        if (t < s[1] || (small && s[0] === 'l')) continue;
+        const f = Math.min(1, (t - s[1]) / Math.max(.001, s[2] - s[1])), L = lens.get(s);
+        ctx.strokeStyle = ink; ctx.globalAlpha = AL[s[0]]; ctx.lineWidth = WD[s[0]] * (small ? 1.25 : 1) * Math.min(sc, 1.9) / sc;
+        if (f >= 1) poly(s[3]); else part(s[3], PEN.minJerk(f) * L);
+        ctx.stroke(); ctx.globalAlpha = 1;
+      }
+    }
+    if (t < 1.01) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame); return true;
+}
+function inkIcon(cv, cat, animate) {
+  if (cv.dataset.p && drawPlate(cv, cv.dataset.p, cat, animate, cv.classList.contains('big') ? 3.4 : cv.width < 100 ? 1.4 : 2.2)) return;
+  const make = ICON[cat] || ICON.other, paths = make().map((p) => PEN.catmull(p.map((q) => [q[0] + 10, q[1] + 10]), 4));
+  let probe = cv.parentElement.querySelector('.probe'); if (!probe) { probe = document.createElement('i'); probe.className = 'probe'; probe.hidden = true; cv.parentElement.appendChild(probe); }
+  const col = (v) => { probe.style.color = `var(${v})`; return getComputedStyle(probe).color; };
+  const ink = col('--ink'), wash = col('--' + (ICOL[cat] || 'X'));
+  const strokes = paths.map((pts, i) => ({pts, speed: 260, kind: i ? 1 : 0}));
+  const total = PEN.timeline(strokes, 260, 3000, .02);
+  const dpr = Math.min(2, devicePixelRatio || 1), r = cv.getBoundingClientRect(); const w = Math.max(40, r.width), h = Math.max(40, r.height);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  const sc = Math.min(w, h) / 120, ctx = cv.getContext('2d');
+  const reduce = !animate || matchMedia('(prefers-reduced-motion: reduce)').matches; let st = 0;
+  const frame = (now) => {
+    if (!st) st = now; const t = reduce ? total + 1 : (now - st) / 1000;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h); ctx.translate((w - 120 * sc) / 2, (h - 120 * sc) / 2); ctx.scale(sc, sc);
+    ctx.globalAlpha = Math.min(.22, t * .4); ctx.fillStyle = wash; ctx.beginPath(); ctx.ellipse(60, 64, 46, 40, -.3, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+    for (const s of strokes) { if (t < s.t0) continue; PEN.nib(ctx, s.pts, PEN.minJerk((t - s.t0) / Math.max(.001, s.t1 - s.t0)) * s.len, 3.4, ink); }
+    if (t < total + .1) requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && !drawn.has(e.target)) { drawn.add(e.target); io.unobserve(e.target); inkIcon(e.target, e.target.dataset.cat, true); } }, {rootMargin: '80px'});
+function drawIcons(root) { root.querySelectorAll('canvas.ic').forEach((c) => io.observe(c)); }
+
+/* ---------- basket: quote request (public) / picking list (staff) ---------- */
+let basket = store.get('ec-basket', {items: [], company: '', person: '', phone: '', notes: ''});
+const saveB = () => { store.set('ec-basket', basket); $('#dockN').textContent = basket.items.length; };
+function addB(code, q = 1) { const it = BY.get(code); if (!it) return; const p = basket.items.find((x) => x.c === code); if (p) p.q += q; else basket.items.push({c: code, q, d: false}); saveB(); refreshCard(code); renderBasket(); toast(`${T('added')}: ${it.name.slice(0, 40)}`); }
+function setQ(code, q) { const p = basket.items.find((x) => x.c === code); if (!p) return; if (q <= 0) basket.items = basket.items.filter((x) => x.c !== code); else p.q = q; saveB(); refreshCard(code); renderBasket(); }
+function ordered() {
+  const withLoc = [], noLoc = [];
+  for (const p of basket.items) { const it = BY.get(p.c); if (!it) continue; if (it.locs.length) withLoc.push({pi: p, it, p: rackPt(it.locs[0].z, it.locs[0].n), label: it.locs[0].z + it.locs[0].n}); else noLoc.push({pi: p, it}); }
+  return {rt: route(withLoc), noLoc};
+}
+function quoteText() {
+  const L = [T('reqTitle')];
+  if (basket.company) L.push(`${T('company')}: ${basket.company}`); if (basket.person) L.push(`${T('person')}: ${basket.person}`); if (basket.phone) L.push(`${T('phone')}: ${basket.phone}`);
+  L.push('');
+  basket.items.forEach((p, i) => { const it = BY.get(p.c); if (it) L.push(`${i + 1}) ${it.pn || it.code} | ${it.name} | ${T('qty')} ${p.q} | ${T('code')} ${it.code}`); });
+  if (basket.notes) L.push('', `${T('notes')}: ${basket.notes}`);
+  return L.join('\n');
+}
+function pickText() { const {rt, noLoc} = ordered(); const L = [T('pick')]; rt.forEach((s, i) => L.push(`${i + 1}) ${s.it.loc} | ${s.it.name} | ${s.it.code} | ${T('qty')} ${s.pi.q}`)); noLoc.forEach((s) => L.push(`- ${T('ask')} | ${s.it.name} | ${s.it.code} | ${T('qty')} ${s.pi.q}`)); return L.join('\n'); }
+const thH = (it, n) => { const th = thumb(it.code); return th ? `<span class="th"><img src="${th}" alt=""></span>` : `<span class="th" style="background:${n == null ? 'var(--paper)' : zc(it.z)}">${n == null ? '' : n}</span>`; };
+function basketHtml() {
+  const n = basket.items.length;
+  if (STAFFMODE()) {
+    const {rt, noLoc} = ordered(), done = basket.items.filter((x) => x.d).length;
+    const row = (s, i) => `<div class="pr${s.pi.d ? ' done' : ''}" data-c="${esc(s.it.code)}"><span class="th" style="background:${zc(s.it.z)}">${i == null ? '؟' : i + 1}</span><span class="nm"><b class="mono">${esc(s.it.loc || T('ask'))}</b> · ${esc(s.it.name)}<small><span class="mono">${esc(s.it.code)}</span> · ${T('qty')} ${s.pi.q}</small></span><button class="chk" data-a="done" aria-label="${T('done')}" aria-pressed="${s.pi.d}">${s.pi.d ? '✓' : ''}</button></div>`;
+    return `<h2>${T('pick')} <span class="note">${n ? `${done} ${T('of')} ${n} ${T('done')}` : ''}</span></h2>
+    <div class="fig"><canvas id="pMap"></canvas>${n ? '' : `<div class="hint">${T('emptyQ')}</div>`}</div>
+    ${n ? `<div class="pl">${rt.map(row).join('')}${noLoc.map((s) => row(s, null)).join('')}</div><div class="pfoot"><div class="prog"><i style="width:${done / n * 100}%"></i></div><a class="btn pri" href="https://wa.me/?text=${encodeURIComponent(pickText())}" target="_blank" rel="noopener">${T('send')}</a><button class="btn" data-a="copyp">${T('copy')}</button><button class="btn" data-xl="basket">⬇ ${T('xl')}</button><button class="btn" data-a="clear">${T('newPick')}</button></div>` : ''}`;
+  }
+  return `<h2>${T('quote')} <span class="note">${n ? `${n} ${T('items')}` : ''}</span></h2>
+  ${n ? `<div class="pl">${basket.items.map((p) => { const it = BY.get(p.c); if (!it) return ''; return `<div class="pr" data-c="${esc(it.code)}">${thH(it)}<span class="nm">${esc(it.name)}<small class="mono">${esc(it.pn || it.code)}</small></span><span class="add" data-c="${esc(it.code)}">${addCtl(it)}</span></div>`; }).join('')}</div>
+  <div class="two"><label class="fld">${T('company')}<input id="bCo" autocomplete="organization" value="${esc(basket.company)}"></label><label class="fld">${T('person')}<input id="bPe" autocomplete="name" value="${esc(basket.person)}"></label></div>
+  <label class="fld">${T('phone')}<input id="bPh" type="tel" autocomplete="tel" dir="ltr" value="${esc(basket.phone)}"></label>
+  <label class="fld">${T('notes')}<textarea id="bNo">${esc(basket.notes)}</textarea></label>
+  <div class="pfoot"><a class="btn pri" id="waQ" href="https://wa.me/?text=${encodeURIComponent(quoteText())}" target="_blank" rel="noopener">${T('send')}</a><button class="btn" data-a="copyq">${T('copy')}</button><button class="btn" data-xl="basket">⬇ ${T('xl')}</button><button class="btn" data-a="clear">${T('clear')}</button></div>` : `<div class="fig" style="height:180px;display:grid;place-items:center"><canvas class="ic" data-cat="other" style="width:120px;height:120px;position:static"></canvas></div><p class="note" style="margin:0">${T('emptyQ')}</p>`}`;
+}
+function bindBasket(root) {
+  const f = [['bCo', 'company'], ['bPe', 'person'], ['bPh', 'phone'], ['bNo', 'notes']];
+  for (const [id, k] of f) { const el = $('#' + id, root); if (el) el.addEventListener('input', () => { basket[k] = el.value; store.set('ec-basket', basket); const a = $('#waQ', root); if (a) a.href = 'https://wa.me/?text=' + encodeURIComponent(quoteText()); }); }
+  const cv = $('#pMap', root); if (cv) { const {rt} = ordered(); mapDraw(cv, null, {route: rt}); }
+  drawIcons(root);
+}
+function renderBasket() {
+  const side = $('#side'); if (getComputedStyle(side).display !== 'none') { side.innerHTML = `<div class="panel">${basketHtml()}</div>`; bindBasket(side); }
+  const sh = $('#bSheet'); if (sh) { $('.pk', sh).innerHTML = basketHtml(); bindBasket(sh); }
+}
+function openBasket() { closeSheet(); const d = document.createElement('div'); d.className = 'sheet'; d.id = 'bSheet'; d.innerHTML = `<div role="dialog" aria-modal="true"><div class="sh-h"><span></span><button class="btn" data-a="close" aria-label="close">✕</button></div><div class="pk" style="display:grid;gap:10px"></div></div>`; document.body.appendChild(d); renderBasket(); }
+function closeSheet() { document.querySelectorAll('.sheet').forEach((s) => s.remove()); if (location.hash.startsWith('#item-')) history.replaceState(null, '', location.pathname + location.search); }
+let confirmClear = 0;
+
+/* ---------- product page ---------- */
+const PACKS = {};
+function fullPic(code) { if (!photosOn()) return Promise.resolve(null); const n = PICS.f[code]; if (n == null) return Promise.resolve(null); const f = 'photos/p' + String(n).padStart(2, '0') + '.json'; if (!PACKS[f]) PACKS[f] = fetch(f).then((r) => r.ok ? r.json() : {}).catch(() => ({})); return PACKS[f].then((p) => p[code] || null); }
+function openItem(code) {
+  const it = BY.get(code); if (!it) return; closeSheet();
+  const d = document.createElement('div'); d.className = 'sheet'; d.id = 'itemSheet';
+  const oe = String(it.oe || '').split(' ').filter(Boolean);
+  const rel = (it.link || []).map((c) => BY.get(c)).filter(Boolean);
+  const kv = [[T('partNo'), it.pn ? `<span class="mono">${esc(it.pn)}</span>` : ''], [T('code'), `<span class="mono">${esc(it.code)}</span>`], [T('make'), esc(makeName(it.g))], [T('models'), esc(it.models.join(' · '))], [T('type'), esc([catName(it.cat), it.type].filter(Boolean).join(' · '))], [T('brand'), esc(it.brand)]].filter((x) => x[1]);
+  kv.unshift([T('where'), `<b class="mono">${esc(it.loc || T('ask'))}</b>`]);
+  const th = thumb(it.code);
+  d.innerHTML = `<div role="dialog" aria-modal="true" aria-label="${esc(it.name)}">
+   <div class="sh-h"><h2>${esc(it.name)}</h2><button class="btn" data-a="close" aria-label="close">✕</button></div>
+   <div class="pd">
+    <div style="display:grid;gap:10px"><div class="gal" id="gal">${th ? `<img src="${th}" alt="${esc(it.name)}"><span class="cap">${T('photoNote')}</span>` : `<canvas class="big" data-cat="${esc(it.cat)}" data-p="${plateOf(it)}"></canvas><span class="cap">${T('drawNote')}</span>`}</div>
+    ${it.locs.length ? `<div class="fig"><canvas id="iMap"></canvas></div>` : ''}</div>
+    <div class="facts">
+     ${it.pn ? `<div class="bigpn">${esc(it.pn)}</div>` : ''}
+     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${stockBadge(it)}<span class="add" data-c="${esc(it.code)}">${addCtl(it)}</span><button class="btn sm" data-a="share">${T('share')}</button></div>
+     <dl class="kv">${kv.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>
+     ${it.fit.length ? `<div class="sec"><h3>${T('fits')}</h3><div class="note" style="font-size:14px;color:var(--ink)">${it.fit.map(esc).join('<br>')}</div></div>` : ''}
+     ${oe.length ? `<div class="sec"><h3>${T('oe')}</h3><div class="nums">${oe.slice(0, 40).map((x) => `<button data-a="find" data-v="${esc(x)}">${esc(x)}</button>`).join('')}</div></div>` : ''}
+     <div class="sec"><h3>${T('xref')} <input class="xf" id="xf" placeholder="${T('xf')}" autocomplete="off"></h3><div class="xwrap" id="xin"><span class="note">…</span></div></div>
+     ${rel.length ? `<div class="sec"><h3>${T('similar')}</h3><div class="rel">${rel.map((l) => `<button data-a="open" data-c="${esc(l.code)}">${thH(l)}<span>${esc(l.name)}<br><small class="mono">${esc(l.pn || l.code)}</small></span></button>`).join('')}</div></div>` : ''}
+    </div></div></div>`;
+  document.body.appendChild(d);
+  const big = $('canvas.big', d); if (big) inkIcon(big, it.cat, true);
+  fullPic(code).then((src) => { if (src && d.isConnected) { const g = $('#gal', d); g.innerHTML = `<img src="${src}" alt="${esc(it.name)}"><span class="cap">${T('photoNote')}</span>`; } });
+  const im = $('#iMap', d); if (im) mapDraw(im, null, {route: [{p: rackPt(it.locs[0].z, it.locs[0].n), label: it.locs[0].z + it.locs[0].n, it}]});
+  const fillX = () => { const box = $('#xin', d); if (!box) return; if (!XB) { box.innerHTML = '<span class="note">…</span>'; return; } const b = XB[it.code] || []; if (!b.length) { box.closest('.sec').hidden = true; return; } const q = cmp($('#xf', d).value); const g = new Map(); for (const [br, n] of b) { if (q && !cmp(br + n).includes(q)) continue; if (!g.has(br)) g.set(br, []); g.get(br).push(n); } box.innerHTML = `<table class="xt"><tbody>${[...g].map(([br, ns]) => `<tr><td>${esc(br)}</td><td class="mono" style="text-align:start">${ns.map(esc).join('  ·  ')}</td></tr>`).join('')}</tbody></table>`; };
+  d._fillX = fillX; fillX(); $('#xf', d).addEventListener('input', fillX);
+  if (location.hash !== '#item-' + code) history.replaceState(null, '', '#item-' + encodeURIComponent(code));
+}
+
+/* ---------- finder ---------- */
+function renderFinder() {
+  const counts = {}; for (const it of ITEMS) if ((!S.make || it.g === S.make) && (!S.model || it.models.includes(S.model))) counts[it.cat] = (counts[it.cat] || 0) + 1;
+  const cats = $('#cats'); const keep = cats.children.length === CATS.length;
+  if (!keep) { cats.innerHTML = CATS.map(([id]) => `<button class="cat" data-cat="${id}" aria-pressed="false"><canvas class="ic" data-cat="${id}" data-p="${PCAT[id]}" width="64" height="64"></canvas><span class="cn"></span><small></small></button>`).join(''); drawIcons(cats); }
+  cats.querySelectorAll('.cat').forEach((b) => { b.setAttribute('aria-pressed', S.cat === b.dataset.cat); b.querySelector('.cn').textContent = catName(b.dataset.cat); b.querySelector('small').textContent = fmt(counts[b.dataset.cat] || 0); });
+  const mk = $('#fMake'); mk.innerHTML = `<option value="">${T('allMakes')}</option>` + Object.keys(MAKES).filter((g) => ITEMS.some((i) => i.g === g)).map((g) => `<option value="${g}"${S.make === g ? ' selected' : ''}>${esc(makeName(g))}</option>`).join('');
+  const mc = new Map(); if (S.make) for (const it of ITEMS) if (it.g === S.make) for (const m of it.models) mc.set(m, (mc.get(m) || 0) + 1);
+  const ms = [...mc].filter((x) => x[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 24);
+  $('#models').innerHTML = ms.length ? `<button class="chip" data-m="" aria-pressed="${!S.model}">${T('allModels')}</button>` + ms.map(([m, c]) => `<button class="chip" data-m="${esc(m)}" aria-pressed="${S.model === m}">${esc(m)} <small class="mono">${c}</small></button>`).join('') : '';
+  $('#models').hidden = !ms.length;
+  $('#fStock').setAttribute('aria-pressed', S.stock); $('#fStock').classList.toggle('pri', S.stock);
+}
+
+/* ---------- language + staff ---------- */
+function applyLang() {
+  document.documentElement.lang = LANG; document.documentElement.dir = LANG === 'en' ? 'ltr' : 'rtl';
+  document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T(el.dataset.t); });
+  $('#q').placeholder = T('q'); $('#langBtn').textContent = LANG === 'en' ? 'ع' : 'EN'; $('#ld') && ($('#ld').textContent = T('loading'));
+  $('#dockL').textContent = STAFFMODE() ? T('pick') : T('quote');
+  $('#t-staffon').textContent = T('staffOn'); $('#staffOff').textContent = T('staffOff'); $('#staffbar').hidden = !STAFFMODE();
+  document.title = LANG === 'en' ? 'Parts Catalog' : 'كتالوج القطع';
+  if (META.stockDate) $('#upd').textContent = `${T('foot2')}: ${META.stockDate}`;
+}
+async function enterStaff() {
+  store.set('ec-staff', true);
+  await loadLocs();
+  await loadPics(); applyLang(); search(); renderBasket();
+}
+function leaveStaff() { store.set('ec-staff', false); applyLang(); search(); renderBasket(); }
+async function loadLocs() { if (STAFF) return; try { STAFF = await (await fetch('data/staff.json')).json(); LOCS = STAFF; applyLocs(); for (const z of ZONES) { const ns = ITEMS.filter((i) => i.locs[0] && i.locs[0].z === z).map((i) => i.locs[0].n).sort((a, b) => a - b); if (ns.length) MAXN[z] = Math.max(10, ns[Math.floor(ns.length * .96)]); } } catch (e) {} }
+
+/* ---------- events ---------- */
+let qT = 0;
+$('#q').addEventListener('input', () => { S.q = $('#q').value; $('#qx').hidden = !S.q; clearTimeout(qT); qT = setTimeout(search, 130); });
+$('#sform').addEventListener('submit', (e) => { e.preventDefault(); search(); $('#q').blur(); });
+$('#qx').addEventListener('click', () => { $('#q').value = ''; S.q = ''; $('#qx').hidden = true; search(); $('#q').focus(); });
+$('#more').addEventListener('click', () => { S.shown += 60; renderList(); });
+$('#dockBtn').addEventListener('click', openBasket);
+$('#fMake').addEventListener('change', (e) => { S.make = e.target.value; S.model = ''; renderFinder(); search(); });
+$('#fStock').addEventListener('click', () => { S.stock = !S.stock; renderFinder(); search(); });
+$('#cats').addEventListener('click', (e) => { const b = e.target.closest('.cat'); if (!b) return; S.cat = S.cat === b.dataset.cat ? '' : b.dataset.cat; renderFinder(); search(); });
+$('#models').addEventListener('click', (e) => { const b = e.target.closest('.chip'); if (!b) return; S.model = b.dataset.m; renderFinder(); search(); });
+$('#langBtn').addEventListener('click', () => { LANG = LANG === 'en' ? 'ar' : 'en'; store.set('ec-lang', LANG); applyLang(); renderFinder(); renderList(); renderBasket(); const s = $('#itemSheet'); if (s) { const m = location.hash.match(/^#item-(.+)$/); if (m) openItem(decodeURIComponent(m[1])); } });
+$('#staffOff').addEventListener('click', () => { leaveStaff(); if (location.hash === '#staff') history.replaceState(null, '', location.pathname + location.search); });
+document.addEventListener('click', (e) => {
+  if (e.target.classList && e.target.classList.contains('sheet')) { closeSheet(); return; }
+  const a = e.target.closest('[data-a]'), card = e.target.closest('.card');
+  if (a) { const act = a.dataset.a, code = a.dataset.c || a.closest('[data-c]')?.dataset.c;
+    if (act === 'add') { addB(code); e.stopPropagation(); return; }
+    if (act === 'inc' || act === 'dec') { const p = basket.items.find((x) => x.c === code); if (p) setQ(code, p.q + (act === 'inc' ? 1 : -1)); e.stopPropagation(); return; }
+    if (act === 'q') { e.stopPropagation(); return; }
+    if (act === 'close') { closeSheet(); return; }
+    if (act === 'open') { openItem(a.dataset.c); return; }
+    if (act === 'find') { closeSheet(); $('#q').value = a.dataset.v; S.q = a.dataset.v; $('#qx').hidden = false; search(); scrollTo({top: 0, behavior: 'smooth'}); return; }
+    if (act === 'done') { const p = basket.items.find((x) => x.c === code); if (p) { p.d = !p.d; saveB(); renderBasket(); } return; }
+    if (act === 'share') { const u = location.href.split('#')[0] + '#item-' + encodeURIComponent(location.hash.replace('#item-', '') || ''); navigator.clipboard?.writeText(u).then(() => toast(T('linkCopied')), () => toast(u)); return; }
+    if (act === 'copyq' || act === 'copyp') { navigator.clipboard?.writeText(act === 'copyq' ? quoteText() : pickText()).then(() => toast(T('copied')), () => toast(T('noCopy'))); return; }
+    if (act === 'clear') { if (Date.now() - confirmClear > 3000) { confirmClear = Date.now(); a.textContent = T('sure'); return; } const keep = {company: basket.company, person: basket.person, phone: basket.phone}; const hist = store.get('ec-hist', []); hist.unshift({...basket, t: Date.now()}); store.set('ec-hist', hist.slice(0, 10)); basket = {items: [], notes: '', ...keep}; saveB(); renderBasket(); renderList(); return; }
+  }
+  if (card && !e.target.closest('.add')) openItem(card.dataset.c);
+});
+document.addEventListener('change', (e) => { const i = e.target.closest('[data-a="q"]'); if (!i) return; const code = i.closest('[data-c]').dataset.c; const v = parseInt(i.value, 10); setQ(code, isNaN(v) ? 1 : v); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('.sheet')) closeSheet(); else if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $('#q').focus(); } });
+function route_hash() { const h = location.hash; if (h === '#staff') { enterStaff(); return; } const m = h.match(/^#item-(.+)$/); if (m) openItem(decodeURIComponent(m[1])); }
+addEventListener('hashchange', route_hash);
+let wasSide = null; addEventListener('resize', () => { const s = getComputedStyle($('#side')).display !== 'none'; if (s !== wasSide) { wasSide = s; renderBasket(); } });
+
+/* ---------- boot ---------- */
+async function getJSON(url, onProg) {
+  const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+  if (!r.body || !onProg) return r.json();
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const {done, value} = await rd.read(); if (done) break; parts.push(value); got += value.length; onProg(got); }
+  return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
+}
+async function boot() {
+  applyLang(); $('#brand').classList.add('write'); saveB();
+  try {
+    const d = await getJSON('data/items.json', (n) => { const l = $('#ld'); if (l) l.textContent = `${T('loading')} ${(n / 1048576).toFixed(1)} MB`; });
+    if (photosOn()) await loadPics();
+    await platesP;
+    META = d.meta; ITEMS = d.items.map(prep); BY = new Map(ITEMS.map((i) => [i.code, i]));
+    $('#stN').textContent = fmt(META.n); $('#stS').textContent = fmt(META.stock); $('#stX').textContent = fmt(META.xref); $('#stP').textContent = fmt(META.brands) + '+';
+    await loadLocs();
+    basket.items = basket.items.filter((x) => BY.has(x.c)); saveB();
+    applyLang(); renderFinder(); search(); renderBasket(); wasSide = getComputedStyle($('#side')).display !== 'none';
+    if (STAFFMODE() || location.hash === '#staff') await enterStaff();
+    route_hash();
+  } catch (e) { $('#list').innerHTML = '<div class="empty">⚠︎ reload</div>'; return; }
+  try {
+    const x = await getJSON('data/xref.json'); XB = x; XH = new Map();
+    for (const k in x) XH.set(k, ' ' + x[k].map((b) => cmp(b[1])).join(' ') + ' ');
+    if (S.q) search(); const s = $('#itemSheet'); if (s && s._fillX) s._fillX();
+  } catch (e) {}
+}
+/* ---------- Excel export (no library) ---------- */
+const XL = (() => {
+  const esc = (s) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F￾￿]/g, '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const col = (i) => { let s = ''; i++; while (i) { const m = (i - 1) % 26; s = String.fromCharCode(65 + m) + s; i = Math.floor((i - 1) / 26); } return s; };
+  const H = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n', NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main', NR = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+  const STY = H + `<styleSheet xmlns="${NS}"><fonts count="3"><font><sz val="11"/><name val="Arial"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/></font><font><b/><sz val="14"/><color rgb="FF1F3A5F"/><name val="Arial"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF1F3A5F"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border/><border><left style="thin"><color rgb="FFD0D5DD"/></left><right style="thin"><color rgb="FFD0D5DD"/></right><top style="thin"><color rgb="FFD0D5DD"/></top><bottom style="thin"><color rgb="FFD0D5DD"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="5"><xf/><xf fontId="2" applyFont="1"/><xf fontId="1" fillId="2" borderId="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf borderId="1" applyBorder="1" applyAlignment="1"><alignment vertical="top" wrapText="1"/></xf><xf numFmtId="1" borderId="1" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="top"/></xf></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+  function sheet(title, heads, widths, rows, rtl) {
+    const all = [[title], [], heads, ...rows], F = 3, last = col(heads.length - 1);
+    let x = H + `<worksheet xmlns="${NS}" xmlns:r="${NR}"><sheetViews><sheetView${rtl ? ' rightToLeft="1"' : ''} tabSelected="1" workbookViewId="0"><pane ySplit="${F}" topLeftCell="A${F + 1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews>`;
+    x += '<cols>' + widths.map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('') + '</cols><sheetData>';
+    all.forEach((r, ri) => {
+      x += `<row r="${ri + 1}">`;
+      r.forEach((v, ci) => {
+        const ref = col(ci) + (ri + 1), s = ri === 0 ? 1 : ri === 2 ? 2 : (typeof v === 'number' ? 4 : 3);
+        if (typeof v === 'number') x += `<c r="${ref}" s="${s}"><v>${v}</v></c>`;
+        else x += `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${esc(v)}</t></is></c>`;
+      });
+      x += '</row>';
+    });
+    x += `</sheetData><autoFilter ref="A${F}:${last}${Math.max(F, all.length)}"/><mergeCells count="1"><mergeCell ref="A1:${last}1"/></mergeCells></worksheet>`;
+    return x;
+  }
+  const crcT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+  const crc = (u) => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+  async function defl(u) { if (typeof CompressionStream === 'undefined') return null; try { return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); } catch (e) { return null; } }
+  async function zip(files) {
+    const te = new TextEncoder(), parts = [], cen = []; let off = 0;
+    for (const f of files) {
+      const nm = te.encode(f.name), raw = te.encode(f.data), c = crc(raw), cp = await defl(raw), body = cp || raw, m = cp ? 8 : 0;
+      const l = new DataView(new ArrayBuffer(30)); l.setUint32(0, 0x04034b50, true); l.setUint16(4, 20, true); l.setUint16(6, 0x0800, true); l.setUint16(8, m, true); l.setUint16(12, 33, true); l.setUint32(14, c, true); l.setUint32(18, body.length, true); l.setUint32(22, raw.length, true); l.setUint16(26, nm.length, true);
+      parts.push(new Uint8Array(l.buffer), nm, body);
+      const h = new DataView(new ArrayBuffer(46)); h.setUint32(0, 0x02014b50, true); h.setUint16(4, 20, true); h.setUint16(6, 20, true); h.setUint16(8, 0x0800, true); h.setUint16(10, m, true); h.setUint16(14, 33, true); h.setUint32(16, c, true); h.setUint32(20, body.length, true); h.setUint32(24, raw.length, true); h.setUint16(28, nm.length, true); h.setUint32(42, off, true);
+      cen.push(new Uint8Array(h.buffer), nm); off += 30 + nm.length + body.length;
+    }
+    const cs = cen.reduce((a, b) => a + b.length, 0), e = new DataView(new ArrayBuffer(22));
+    e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cs, true); e.setUint32(16, off, true);
+    return new Blob([...parts, ...cen, new Uint8Array(e.buffer)], {type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+  }
+  async function book(sheetName, sheetXml) {
+    const sn = esc(sheetName.replace(/[\\\/?*\[\]:]/g, ' ').slice(0, 31));
+    return zip([
+      {name: '[Content_Types].xml', data: H + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>'},
+      {name: '_rels/.rels', data: H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'},
+      {name: 'xl/workbook.xml', data: H + `<workbook xmlns="${NS}" xmlns:r="${NR}"><sheets><sheet name="${sn}" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'${sn}'!$A$3:$A$3</definedName></definedNames></workbook>`},
+      {name: 'xl/_rels/workbook.xml.rels', data: H + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'},
+      {name: 'xl/styles.xml', data: STY},
+      {name: 'xl/worksheets/sheet1.xml', data: sheetXml}
+    ]);
+  }
+  let dl;
+  async function save(blob, fname) {
+    if (dl === undefined) { dl = null; const c = window.claude; if (c && typeof c.use === 'function') { try { dl = await Promise.race([c.use('downloads'), new Promise((r) => setTimeout(() => r(null), 4000))]); } catch (e) { dl = null; } } }
+    if (dl) { try { await dl.save({filename: fname, data: blob}); return true; } catch (e) { if (e && e.code === 'declined') return false; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); return true;
+  }
+  return {sheet, book, save};
+})();
+const dstamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+function itemRow(it, staff) {
+  const cat = CATS.find((c) => c[0] === it.cat), xb = XB && XB[it.code] ? XB[it.code].map((b) => b[0] + ' ' + b[1]).join(' | ') : '';
+  const r = [it.pn || '', it.name, it.brand || '', it.type || '', makeName(it.g), it.models.join(' · '), cat ? (LANG === 'en' ? cat[2] : cat[1]) : '', String(it.oe || '').split(' ').filter(Boolean).join(' | '), xb, it.stock ? T('inStock') : T('onReq'), it.loc || '', it.code];
+  return r;
+}
+const ITEM_HEADS = () => LANG === 'en' ? ['Part number', 'Name', 'Brand', 'Type', 'Make', 'Models', 'Family', 'OE numbers', 'Cross-references', 'Availability', 'Location', 'Catalog code'] : ['رقم القطعة', 'الاسم', 'الماركة', 'النوع', 'السيارة', 'الموديلات', 'القسم', 'الأرقام الأصلية', 'البدائل', 'التوفر', 'الموقع', 'كود الكتالوج'];
+const ITEM_W = [18, 44, 14, 16, 16, 28, 14, 30, 50, 11, 12, 13];
+let xlBusy = false;
+async function exportList() {
+  if (xlBusy) return; xlBusy = true;
+  try {
+    const any = S.q || S.cat || S.make || S.model || S.stock, list = any ? S.res.map((r) => r.it) : ITEMS;
+    const title = `${T('h1')} — ${any ? `${fmt(list.length)} ${T('results')}${S.q ? ' «' + S.q + '»' : ''}` : fmt(list.length) + ' ' + T('items')} — ${dstamp()}`;
+    const blob = await XL.book(LANG === 'en' ? 'Catalog' : 'الكتالوج', XL.sheet(title, ITEM_HEADS(), ITEM_W, list.map((it) => itemRow(it)), LANG !== 'en'));
+    if (await XL.save(blob, `${LANG === 'en' ? 'catalog' : 'كتالوج القطع'} ${dstamp()}.xlsx`)) toast(T('xlDone'));
+  } catch (e) { toast(T('xlFail')); } finally { xlBusy = false; }
+}
+async function exportBasket() {
+  if (xlBusy || !basket.items.length) return; xlBusy = true;
+  try {
+    const st = STAFFMODE(), heads = [LANG === 'en' ? '#' : 'م', T('qty'), ...ITEM_HEADS()], w = [5, 7, ...ITEM_W];
+    let seq = basket.items.map((p) => ({p, it: BY.get(p.c)})).filter((x) => x.it);
+    if (st) { const {rt, noLoc} = ordered(); seq = [...rt, ...noLoc].map((s) => ({p: s.pi, it: s.it})); }
+    const rows = seq.map((x, i) => [i + 1, x.p.q, ...itemRow(x.it)]);
+    const info = [basket.company && `${T('company')}: ${basket.company}`, basket.person && `${T('person')}: ${basket.person}`, basket.phone && `${T('phone')}: ${basket.phone}`].filter(Boolean).join(' · ');
+    if (basket.notes) rows.push([], ['', '', `${T('notes')}: ${basket.notes}`]);
+    const title = `${st ? T('pick') : T('reqTitle')} — ${dstamp()}${info ? ' — ' + info : ''}`;
+    const blob = await XL.book(st ? T('pick') : T('reqTitle'), XL.sheet(title, heads, w, rows, LANG !== 'en'));
+    const who = (basket.company || basket.person || '').replace(/[\\\/:*?"<>|]+/g, ' ').trim();
+    if (await XL.save(blob, `${st ? T('pick') : T('reqTitle')}${who ? ' ' + who : ''} ${dstamp()}.xlsx`)) toast(T('xlDone'));
+  } catch (e) { toast(T('xlFail')); } finally { xlBusy = false; }
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-xl]'); if (!b) return; e.preventDefault(); if (b.dataset.xl === 'list') exportList(); else exportBasket(); });
+boot();
+}
+</script>
+
+</body>
+</html>
