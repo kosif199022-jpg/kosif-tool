@@ -2526,6 +2526,16 @@
       "why": "dragon-montage: runs the eight-station montage protocol on the clip (self-test clip when no --media) and checks every station's file, the reasons and the render",
       "skill_program": true,
       "media": true
+    },
+    "skill:motion-mesh-director": {
+      "script": ".claude/skills/kosif-superpowers/scripts/_black_dragon_skill.py",
+      "args": [
+        "motion-mesh-director",
+        "{artifact}",
+        "--task={task}"
+      ],
+      "why": "motion-mesh-director: solves the StarParcel V6 finger rig (bone lengths kept, little-to-index roll, PIP under 0.7 rad), catches a planted over-curled rig, and runs the skill's 21 unit tests (motion kit, QA gates on a generated clip, ground lock, White Rose review); no film render",
+      "skill_program": true
     }
   }
 }

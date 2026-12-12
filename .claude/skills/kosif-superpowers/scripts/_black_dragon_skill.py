@@ -64,6 +64,7 @@ SCRIPT = {
     "talking-head-reels": SKILLS / "talking-head-reels" / "scripts",
     "dragon-montage": SKILLS / "kosif-dragon-montage" / "scripts",
     "arena": SKILLS / "arena",
+    "motion-mesh-director": SKILLS / "motion-mesh-director" / "scripts",
 }
 RECIPES = tuple(SCRIPT)
 NEEDS_MEDIA = {"social", "video-editor", "motion-energy", "captions-audio", "shadow-theatre", "voice-check",
@@ -1313,6 +1314,33 @@ def arena(r, d, task, clip, selftest):
                        "note": "stand-in agents with known answers: this proves the bracket, not the quality of any model answer"})
 
 
+def motion_mesh_director(r, d, task, clip, selftest):
+    """Known-answer run of the 2.5D mesh skill: the StarParcel V6 finger rig, a planted bad rig, and the skill's own tests."""
+    step = r.call("finger_rig.py --example: StarParcel V6 rig", [*PY, str(d / "finger_rig.py"), "--example"])
+    rig = step.get("receipt") or {}
+    good = r.work / "rig.json"
+    good.write_text(json.dumps(rig), encoding="utf-8")
+    res = r.call("finger_rig.py: IK cup pose + spring roll", [*PY, str(d / "finger_rig.py"), str(good),
+                                                              "--out", str(r.work / "fingers.json")]).get("receipt") or {}
+    r.output(r.work / "fingers.json")
+    onset = res.get("close_onset_frames") or []
+    r.check("IK keeps every bone length (error < 1e-9)", res.get("bone_error", 1) < 1e-9, res.get("bone_error"))
+    r.check("fingers close little -> index (onsets descending)", bool(onset) and None not in onset
+            and onset == sorted(onset, reverse=True), onset)
+    r.check("PIP curl stays under 0.7 rad on the 2.5D plate", 0 < res.get("max_pip_rad", 9) < .7, res.get("max_pip_rad"))
+    bad = r.work / "rig_planted.json"
+    bad.write_text(json.dumps({**rig, "lift": [2.0] * 4, "close": [.4] * 4}), encoding="utf-8")
+    worse = r.call("planted flaw: an over-curled rig", [*PY, str(d / "finger_rig.py"), str(bad),
+                                                        "--out", str(r.work / "fingers_planted.json")]).get("receipt") or {}
+    r.check("the planted over-curl is caught by the 0.7 rad gate", worse.get("max_pip_rad", 0) >= .7, worse.get("max_pip_rad"))
+    tests = r.call("skill tests (motion kit, QA gates on a generated clip, finger rig, ground lock, White Rose review)",
+                   [*PY_SIBLINGS, "-m", "unittest", "discover", "-s", str(d.parent / "tests")], timeout=300)
+    tail = tests.get("stderr_tail", "")
+    r.check("the skill's own unit tests pass", "OK" in tail and "FAILED" not in tail, tail[-120:])
+    r.findings.append({"note": "no film is rendered here: the mesh renderer needs the owner's textures; director_qa.py "
+                               "needs OpenCV and a rendered MP4"})
+
+
 def dragon_montage(r, d, task, clip, selftest):
     """The eight-station montage protocol end to end on one clip: analyse, brief, concepts, look, EDL,
     render, review. Transcription is skipped (no model download); the preview render keeps it fast."""
@@ -1344,7 +1372,7 @@ RUNNERS = {"dragon-montage": dragon_montage, "prompt-master": prompt_master, "pr
            "mimic-analyze": mimic_analyze, "pixel-painter": pixel_painter,
            "kling-director": kling_director, "dragon-mind": dragon_mind, "saas-animation": saas_animation,
            "creative-council": creative_council, "cartoon-short": cartoon_short, "talking-head-reels": talking_head_reels,
-           "arena": arena, "stickman-studio": stickman_studio,
+           "arena": arena, "motion-mesh-director": motion_mesh_director, "stickman-studio": stickman_studio,
            "stickman-director": stickman_director, "reel-kits": reel_kits}
 
 

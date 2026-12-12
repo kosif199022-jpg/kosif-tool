@@ -10,7 +10,7 @@
 
 **التحميل الخفيف:** اقرأ هذا الملف وحده أولًا. لا تقرأ ملفات المهارات الكبيرة كاملة؛ افتح الملف أو نطاق الأسطر الذي يطابق الطلب فقط (`sed -n START,ENDp <path>`)، أو اسأل السكربت: `python3 .claude/skills/kosif-superpowers/scripts/skill_loader.py need "<الطلب>"`. كل مهارة وكل ملحق ممثَّل هنا بسطر، فلا توجد مهارة خارج الوصول. في الوضع الكامل: `python3 .claude/skills/kosif-superpowers/scripts/skill_loader.py full`.
 
-## المهارات (25) / skills
+## المهارات (26) / skills
 
 | المهارة | الملف | الحجم | متى |
 |---|---|---|---|
@@ -32,11 +32,12 @@
 | `kosif-stickman-director` | `.claude/skills/kosif-stickman-director/SKILL.md` | 4 KB · 44 سطر | Plan a stick-figure video as a director - turn a topic, article or script into an approved storyboard and ready video-generation prompts (Director mode, styles A1-A7),… |
 | `kosif-stickman-studio` | `.claude/skills/kosif-stickman-studio/SKILL.md` | 7 KB · 57 سطر | Turn a voiceover into a cinematic stick-figure explainer video drawn entirely by code (GrowKaz Stickman studio) - rim-lit black stick figures in moody 2.5D sets, giant… |
 | `kosif-superpowers` | `.claude/skills/kosif-superpowers/SKILL.md` | 83 KB · 448 سطر | Capability self-awareness and thinking upgrade for Claude. One front door (scripts/hub.py find) maps a task in the user's words to the runnable tools, catalog powers… |
-| `kosif-toon-studio` | `.claude/skills/kosif-toon-studio/SKILL.md` | 12 KB · 201 سطر | Mahmoud Elkosif's cartoon studio for the series «أبو كاب وأبو نضارة» (Cap and Specs). Makes 20-second vertical reels of the two characters in two tested ways (A, drawn… |
+| `kosif-toon-studio` | `.claude/skills/kosif-toon-studio/SKILL.md` | 15 KB · 226 سطر | Mahmoud Elkosif's cartoon studio for the series «أبو كاب وأبو نضارة» (Cap and Specs). Makes 20-second vertical reels of the two characters in two tested ways (A, drawn… |
 | `kosif-upload-link` | `.claude/skills/kosif-upload-link/SKILL.md` | 4 KB · 46 سطر | Send the user's big-file upload link and pull what they uploaded. Use when the user asks for the upload link, says a file is too big to attach (over 30-40 MB), wants to… |
 | `kosif-voice-studio` | `.claude/skills/kosif-voice-studio/SKILL.md` | 6 KB · 108 سطر | Voice-over, voice cloning, voice design and transcription in Egyptian Arabic, MSA, English and 600+ languages - text to speech with word timings (words.json) for… |
 | `kosif-web-film` | `.claude/skills/kosif-web-film/SKILL.md` | 8 KB · 114 سطر | Direct and render a motion-design video built as a webpage (codename «التنين الأسود» / Black Dragon). Use when the user asks for a video, promo, intro, explainer or… |
 | `living-site` | `.claude/skills/living-site/SKILL.md` | 13 KB · 193 سطر | Build a living website in three levels. Level 1 live 3D (Spline), Level 2 generated images and a scroll film (Higgsfield), Level 3 living motion graphics drawn in code… |
+| `motion-mesh-director` | `.claude/skills/motion-mesh-director/SKILL.md` | 12 KB · 111 سطر | Build, animate, or replace shots in code-driven 2.5D projected textured-mesh films using a C++17 perspective-correct rasterizer, deterministic SHA-256-locked motion… |
 | `saas-animation` | `.claude/skills/saas-animation/SKILL.md` | 9 KB · 118 سطر | Make short, high-end SaaS, app, product and brand animations (about 8–20s) with Claude, built as code and rendered to 4K video, without any AI video or image generator.… |
 | `talking-head-reels` | `.claude/skills/talking-head-reels/SKILL.md` | 10 KB · 158 سطر | Turn a talking-head recording into a finished vertical 9:16 Instagram Reel / TikTok / YouTube Short in a bold editorial style - tightened pauses, kinetic Anton + Didot… |
 
@@ -352,9 +353,10 @@
 - 76–113: 4. Way A: drawn in code (free, the main engine)
 - 114–146: 5. Way B: painted with an image generator (higher quality, about 2.5 credits per 20 s)
 - 147–154: 6. Way C: 3D world (experimental)
-- 155–174: 7. Delivery (fixed format)
-- 175–184: 8. Lessons learned (mistakes we will not repeat)
-- 185–200: 9. Files in this skill
+- 155–178: 6b. طريقة د: الورق الحي (Living Paper, free, code-drawn)
+- 179–198: 7. Delivery (fixed format)
+- 199–208: 8. Lessons learned (mistakes we will not repeat)
+- 209–225: 9. Files in this skill
 
 ### `.claude/skills/kosif-upload-link/SKILL.md`
 
@@ -395,6 +397,15 @@
 - 143–173: Stage 4. Level 3: living Claude motion graphics
 - 174–186: Stage 5. Copy, check, show
 - 187–192: Guardrails
+
+### `.claude/skills/motion-mesh-director/SKILL.md`
+
+- 6–9: Motion Mesh Director
+- 10–16: When to Use
+- 17–22: Core Architecture and Honesty Rules
+- 23–83: Steps
+- 84–96: Gotchas
+- 97–110: Bundled Resources
 
 ### `.claude/skills/saas-animation/SKILL.md`
 
