@@ -13,7 +13,7 @@ description: A 15-second 4:5 piece on cream under a huge condensed headline: in 
 - Published on source: 2026-10-22
 - Reference aspect: 4:5 (1080×1350)
 - Technologies named by the source: GSAP, Remotion, Three.js
-- Creator's public prompt length: about 108 words (not reproduced here)
+- Creator's public prompt length: about 112 words (not reproduced here)
 - Popularity rank on source library: #233
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.

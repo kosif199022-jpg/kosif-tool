@@ -12,7 +12,7 @@ description: A ~47 s launch film for a coding-agent UI skill: a typed line with 
 - Source type: Skill · Origin: PromptsMotion
 - Published on source: 2026-10-20
 - Reference aspect: 16:9 (1920×1080)
-- Creator's public prompt length: about 108 words (not reproduced here)
+- Creator's public prompt length: about 112 words (not reproduced here)
 - Popularity rank on source library: #10
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.

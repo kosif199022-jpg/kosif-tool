@@ -13,7 +13,7 @@ description: A 26-second zoomed screen walkthrough of a code-hosting repository 
 - Published on source: 2026-10-25
 - Reference aspect: 16:9 (1920×1080)
 - Technologies named by the source: HTML, SVG
-- Creator's public prompt length: about 107 words (not reproduced here)
+- Creator's public prompt length: about 111 words (not reproduced here)
 - Popularity rank on source library: #227
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.

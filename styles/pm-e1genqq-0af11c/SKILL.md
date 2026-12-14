@@ -12,7 +12,7 @@ description: A two-minute dark browser screen recording demoing a motion-film pl
 - Source type: Skill · Origin: PromptsMotion
 - Published on source: 2026-10-24
 - Reference aspect: 16:9 (1920×1080)
-- Creator's public prompt length: about 103 words (not reproduced here)
+- Creator's public prompt length: about 107 words (not reproduced here)
 - Popularity rank on source library: #231
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.

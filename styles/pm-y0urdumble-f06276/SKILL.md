@@ -12,7 +12,7 @@ description: A 16-second vertical split: on top, a voxel 3D scene on a periwinkl
 - Source type: Skill · Origin: PromptsMotion
 - Published on source: 2026-10-22
 - Reference aspect: other (1080×1500)
-- Creator's public prompt length: about 103 words (not reproduced here)
+- Creator's public prompt length: about 107 words (not reproduced here)
 - Popularity rank on source library: #229
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.

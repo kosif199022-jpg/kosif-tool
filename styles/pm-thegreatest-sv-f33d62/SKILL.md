@@ -13,7 +13,7 @@ description: A ~25-second sci-fi 'top secret' dashboard in cool white packed wit
 - Published on source: 2026-10-20
 - Reference aspect: other (1080×1530)
 - Technologies named by the source: GSAP, HTML, Lottie, Remotion
-- Creator's public prompt length: about 123 words (not reproduced here)
+- Creator's public prompt length: about 127 words (not reproduced here)
 - Popularity rank on source library: #82
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
