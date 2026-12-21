@@ -3,7 +3,7 @@
 <meta name="robots" content="noindex">
 <title>تكاليف الأصناف</title>
 <meta name="claude:search" content="حاسبة تكاليف وهوامش ربح لملحمة: أصناف اللحوم بالكيلو والبوكسات بمكوناتها. يعدّل المستخدم سعر الشراء ونسبة الهدر وسعر البيع وأوزان المكونات فيُعاد حساب التكلفة والربح فورًا، مع سعر مقترح للهامش المستهدف. واجهة عربية بلون أحمر داكن. Butcher shop cost and margin calculator, recipe costing, pricing tool.">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&family=Cairo:wght@400;600&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600;700&family=Cairo:wght@400;600&family=Tajawal:wght@400;700&family=Almarai:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0d);--ink:light-dark(#2a0a10,#fbeae6);--mute:light-dark(#74525a,#c9a3a6);--line:light-dark(#efd9d7,#46232a);--soft:light-dark(#fdf0ee,#2a1217);--meat:#8c1226;--deep:light-dark(#8c1226,#f09aa2);--cost:light-dark(#8c1226,#c23a4d);--vat:light-dark(#f3b3b0,#7b4a50);--gain:light-dark(#1c7a43,#58c283);--loss:light-dark(#c4122b,#ff7a80);--grid:light-dark(#e3bfbc,#5a2f37);--xtra:light-dark(#e8892b,#d98a3d);--edit:light-dark(#fffbe8,#33241a);--okb:light-dark(#dff3e5,#17382a);--lob:light-dark(#fde6e2,#43222a);--neb:light-dark(#c4122b,#c4122b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -27,8 +27,9 @@ nav button{margin-inline-start:auto;min-height:34px;background:none;border-color
 main{padding-block:20px 80px}
 .wid{display:none}.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}.ph h2{font-size:28px}.pan>.m{margin:2px 0 10px}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;margin-bottom:10px}
-@media(min-width:1100px){nav:has(a.nar[aria-current]) a[href="#boxes"]{color:#fff;border-color:#fff}.wid{display:inline}.nar{display:none}#v-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,1.8vw,32px)}#v-list .pan{display:flex!important}#v-list .scroll{max-height:calc(100dvh - 174px);min-height:300px;overflow:auto}.list thead th{position:sticky;top:0;z-index:1}}
-#v-list[hidden]{display:none}main{padding-bottom:28px!important}
+@media(min-width:1100px){.both nav:has(a.nar[aria-current]) a[href="#boxes"]{color:#fff;border-color:#fff}.both .wid{display:inline}.both .nar{display:none}.both #v-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,1.8vw,32px)}#v-list .scroll{max-height:calc(100dvh - 134px);min-height:300px;overflow:auto}#two:not([hidden]){display:block}.both #v-list .pan{display:flex!important}.both #v-list .scroll{max-height:calc(100dvh - 174px)}}
+#two{display:none}#two[aria-pressed=true]{background:#fff;color:var(--meat)}#two:not([hidden])~#undo{margin-inline-start:8px}@media(max-width:1099px){#two~#undo{margin-inline-start:auto!important}}
+#v-list[hidden]{display:none!important}main{padding-bottom:28px!important}
 .scroll{overflow-x:auto;border:1px solid var(--meat);border-radius:10px}
 .list{width:100%;border-collapse:separate;border-spacing:0;font-family:var(--ff,inherit);font-size:var(--fs,15px);font-weight:var(--fw,400);color:var(--co,inherit)}.list.fix{table-layout:fixed}.bx:not(.fix)>thead th:first-child{width:28%}.it:not(.fix)>thead th:first-child{width:23%}.list th[data-c=note]{min-width:120px}
 .list textarea{display:block;width:100%;min-height:var(--rh,48px);max-height:130px;field-sizing:content;resize:none;border:0;background:none;font:inherit;font-weight:400;color:inherit;text-align:start;padding:10px 8px;line-height:1.5}.list textarea:focus{outline:3px solid var(--deep);outline-offset:-3px}
@@ -52,10 +53,11 @@ main{padding-block:20px 80px}
 .fm{border:1px solid var(--grid);border-radius:10px;padding:12px;margin-bottom:10px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px;align-items:end}.fm[hidden]{display:none}.fm label{font-size:14px}.fm input[type=range]{padding:0;border:0;accent-color:var(--meat);display:block}.fm .acts,.fm .m{grid-column:1/-1}.ck{display:flex!important;align-items:center;gap:8px;min-height:44px}.ck input{width:22px;min-height:22px;accent-color:var(--meat)}
 .ph div{display:flex;gap:8px}.xc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:14px}.xc button{min-height:40px;padding:4px 14px;font-size:14px}
 </style>
-<nav><div class="w"><h1>تكاليف الأصناف</h1><a href="#boxes"><span class="nar">البوكسات</span><span class="wid">المواد الخام والبوكسات</span></a><a href="#items" class="nar">المواد الخام</a><a href="#offers">العروض</a><a href="#setup">الحساب</a><button id="undo" disabled>تراجع</button></div></nav>
+<nav><div class="w"><h1>تكاليف الأصناف</h1><a href="#boxes"><span class="nar">البوكسات</span><span class="wid">المواد الخام والبوكسات</span></a><a href="#items" class="nar">المواد الخام</a><a href="#offers">العروض</a><a href="#setup">الحساب</a><button id="two">الجدولين معًا</button><button id="undo" disabled>تراجع</button></div></nav>
 <main class="w">
 <section id="v-list">
 <div class="pan" id="p-items"><div class="ph"><h2>المواد الخام</h2><div><button id="fb-items" aria-expanded="false" aria-controls="fm-items">تنسيق</button><button class="pri" id="add-items">إضافة</button></div></div><details class="wh"><summary>الشرح وطريقة الحساب</summary><p class="m" id="what-items" style="margin:4px 0 8px"></p><ul id="rule-items"></ul></details>
+<button class="rb" id="rb-items" aria-pressed="false">تعديل أسماء الأعمدة</button>
 <div class="fm" id="fm-items" hidden><div><label for="f-ff-items">نوع الخط</label><select id="f-ff-items" data-f="ff"><option value="">الأساسي</option><option>Cairo</option><option>Tajawal</option><option>Almarai</option><option>IBM Plex Sans Arabic</option><option>Amiri</option><option>Tahoma</option><option>Arial</option></select></div>
 <div><label for="f-fs-items">حجم الخط <span class="n"></span></label><input type="range" id="f-fs-items" data-f="fs" min="11" max="26"></div><div><label for="f-rh-items">ارتفاع الصف <span class="n"></span></label><input type="range" id="f-rh-items" data-f="rh" min="26" max="90" step="2"></div>
 <div><label for="f-al-items">محاذاة الأرقام</label><select id="f-al-items" data-f="al"><option value="">وسط</option><option value="right">يمين</option><option value="left">يسار</option></select></div>
@@ -65,6 +67,7 @@ main{padding-block:20px 80px}
 <div class="bar"><input id="q-items" type="search" placeholder="ابحث عن مادة" aria-label="بحث في المواد الخام"><select id="flt-items" aria-label="تصفية المواد الخام"><option value="">كل الهوامش</option><option value="ne">خسارة</option><option value="lo">تحت المستهدف</option><option value="ok">عند المستهدف أو أعلى</option></select></div>
 <div class="scroll"><table class="list it" id="t-items"></table></div></div>
 <div class="pan" id="p-boxes"><div class="ph"><h2>البوكسات</h2><div><button id="fb-boxes" aria-expanded="false" aria-controls="fm-boxes">تنسيق</button><button class="pri" id="add-boxes">إضافة</button></div></div><details class="wh"><summary>الشرح وطريقة الحساب</summary><p class="m" id="what-boxes" style="margin:4px 0 8px"></p><ul id="rule-boxes"></ul></details>
+<button class="rb" id="rb-boxes" aria-pressed="false">تعديل أسماء الأعمدة</button>
 <div class="fm" id="fm-boxes" hidden><div><label for="f-ff-boxes">نوع الخط</label><select id="f-ff-boxes" data-f="ff"><option value="">الأساسي</option><option>Cairo</option><option>Tajawal</option><option>Almarai</option><option>IBM Plex Sans Arabic</option><option>Amiri</option><option>Tahoma</option><option>Arial</option></select></div>
 <div><label for="f-fs-boxes">حجم الخط <span class="n"></span></label><input type="range" id="f-fs-boxes" data-f="fs" min="11" max="26"></div><div><label for="f-rh-boxes">ارتفاع الصف <span class="n"></span></label><input type="range" id="f-rh-boxes" data-f="rh" min="26" max="90" step="2"></div>
 <div><label for="f-al-boxes">محاذاة الأرقام</label><select id="f-al-boxes" data-f="al"><option value="">وسط</option><option value="right">يمين</option><option value="left">يسار</option></select></div>
@@ -84,7 +87,7 @@ label{display:block;font-weight:500;font-size:15px}label+.m{margin-top:2px}.f{ma
 .sg{display:flex;flex-wrap:wrap;gap:6px}.sg button{padding:4px 14px}.sg [aria-pressed=true]{background:var(--meat);border-color:var(--meat);color:#fff}.nums{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.nums label{font-size:14px;flex:1 1 100px}.nums [hidden],.sg[hidden]{display:none}
 #o-say{font-size:18px;font-weight:600}#o-sum{margin:2px 0 12px}#t-offers .grp td{background:var(--soft);font-weight:600;text-align:start;color:var(--deep)}#t-offers tr[data-id]{cursor:pointer}@media(min-width:1100px){#v-offers .scroll{max-height:calc(100dvh - 186px);min-height:300px;overflow:auto}}
 </style>
-<section id="v-offers" hidden><div class="ph"><h2>العروض</h2><div><button id="fb-offers" aria-expanded="false" aria-controls="fm-offers">تنسيق</button></div></div><div class="of"><div><div class="sg" id="o-scope" role="group" aria-label="العرض على"><button data-v="items">المواد الخام</button><button data-v="boxes">البوكسات</button><button data-v="all">الكل</button></div></div>
+<section id="v-offers" hidden><div class="ph"><h2>العروض</h2><div><button class="rb" id="rb-offers" aria-pressed="false">تعديل أسماء الأعمدة</button><button id="fb-offers" aria-expanded="false" aria-controls="fm-offers">تنسيق</button></div></div><div class="of"><div><div class="sg" id="o-scope" role="group" aria-label="العرض على"><button data-v="items">المواد الخام</button><button data-v="boxes">البوكسات</button><button data-v="all">الكل</button></div></div>
 <div><div class="sg" id="o-type" role="group" aria-label="نوع العرض"><button data-v="free">كمية + مجاني</button><button data-v="fixed">كمية بسعر معين</button><button data-v="pct">خصم %</button></div></div>
 <div><div class="sg" id="o-pre" role="group" aria-label="عروض جاهزة"><button data-v="1+1">1+1</button><button data-v="2+1">2+1</button><button data-v="3+1">3+1</button><button data-v="4+1">4+1</button><button data-v="5+1">5+1</button></div>
 <div class="nums"><label data-t="free">يدفع ثمن<input id="o-x" inputmode="decimal"></label><label data-t="free">وياخد مجانًا<input id="o-y" inputmode="decimal"></label><label data-t="fixed">الكمية<input id="o-n" inputmode="decimal"></label><label data-t="fixed">بسعر (ريال)<input id="o-price" inputmode="decimal" placeholder="لكل الأصناف"></label><label data-t="pct">نسبة الخصم %<input id="o-pct" inputmode="decimal"></label></div></div></div>
@@ -132,8 +135,13 @@ dialog{border:0;border-radius:14px;padding:0;width:min(620px,100%);max-height:92
 .pan button:not(.scroll *),.pan .bar *,#v-offers .bar *,.of button,#v-offers .ph button{min-height:40px}.wh summary{min-height:32px}.xc button{min-height:32px!important;padding:2px 12px}
 #v-offers h2{display:none}.of{order:1;flex:1 1 100%;border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}.of>div:last-child{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.nums{margin:0;align-items:center}.nums label{display:flex;align-items:center;gap:6px;flex:none}.nums input{width:74px;min-height:40px;text-align:center;padding-inline:4px}#o-price{width:112px}
 .osay{order:2;flex:1 1 100%;font-size:14.5px;line-height:1.5}#o-say{font-size:inherit}#o-sum{margin:0}
-@media(min-width:700px){.pan h2{flex:none}.pan .bar{order:2;flex:1 1 200px}.pan .ph>div,#v-offers .ph>div{order:3}#v-offers .bar{order:2;flex:0 1 400px}.osay{flex:1 1 380px}}
+@media(min-width:700px){.pan h2{flex:none}.pan .bar{order:2;flex:1 1 200px}.pan .ph>div,#v-offers .ph>div{order:3}#v-offers .bar{order:2;flex:0 1 400px}.osay{flex:1 1 380px}}@media(min-width:1100px){.both .pan .bar{flex-basis:310px}}
 @media(max-width:699px){#v-offers .bar{flex:1 1 200px}#v-offers .ph>div{order:4}.of button{padding-inline:11px}}</style>
+<style>.rb{order:4;font-size:14px;padding:2px 12px;min-height:32px!important}#rb-offers{min-height:40px!important;font-size:inherit}.rb[aria-pressed=true]{background:var(--meat);border-color:var(--meat);color:#fff}#v-offers .ph>div{display:flex;gap:8px}
+.list>thead th,.list>thead th:first-child{text-align:center;vertical-align:middle;padding:6px 8px;height:54px}.list>thead th button[data-s]{font-size:max(15px,1.08em);font-weight:700;line-height:1.35;min-height:42px;padding:0;text-align:center;letter-spacing:0}
+.list>thead .hp{display:none}.ren>thead .hp{display:grid!important;place-items:center!important;margin:0 auto;opacity:1;width:100%}.ren>thead th{outline:1px dashed #ffffffb0;outline-offset:-4px;cursor:text}.ren>thead th button{cursor:text}.ren .rz{display:none}.list>thead input.rn{text-align:center!important;font-weight:700!important}
+.det th,.det th:first-child{text-align:center;font-weight:700;font-size:15px}.how caption{text-align:center;font-weight:700;font-size:15px}.det tfoot td{font-weight:700}.list td.mg{font-weight:700}.list .n{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.list>thead th,.list>thead th:first-child{padding:5px 3px}.list>thead th button[data-s]{font-size:13.5px}.det th,.det th:first-child{font-size:13.5px}}</style>
 <div id="ops" hidden><button tabindex="-1" data-c="+" aria-label="جمع">+</button><button tabindex="-1" data-c="−" aria-label="طرح">−</button><button tabindex="-1" data-c="×" aria-label="ضرب">×</button><button tabindex="-1" data-c="÷" aria-label="قسمة">÷</button><button tabindex="-1" data-c="%" aria-label="بالمئة">%</button><button tabindex="-1" data-c="(" aria-label="فتح قوس">(</button><button tabindex="-1" data-c=")" aria-label="إغلاق قوس">)</button></div>
 <div id="toast" role="status" hidden></div>
 <script>
@@ -307,7 +315,7 @@ function patch(tr,tmp){const bx=!!tr.closest('.bx'),x=tmp||S[bx?'boxes':'items']
 const typed=t=>{const k=t.dataset.k,n=num(t.value),id=t.closest('tr').dataset.id;if(k==='note')return{...S[t.closest('.bx')?'boxes':'items'][id],note:t.value.trim()};if(k.startsWith('x:')){const b=S.boxes[id],ex={...b.ex};if(t.value.trim()==='')delete ex[k.slice(2)];else ex[k.slice(2)]=n;return{...b,ex}}const x=S.items[id];return{...x,[k]:k==='waste'?n/100:n}};
 function render(){build();rules();offers();list();for(const[k,i]of[['target','s-target'],['dish','s-dish'],['ship','s-ship']])if(document.activeElement!==$(i))$(i).value=cfg()[k];$('undo').disabled=!past.length;$('xc').innerHTML='<span class="m">الأعمدة الإضافية:</span>'+cfg().cols.map(c=>`<button data-x="${esc(c.id)}" ${ready?'':'disabled'}>${esc(c.name)} ${c.plus?'+':'−'}${c.all?N2(c.all):''}</button>`).join('')+`<button data-x="" ${ready?'':'disabled'}>+ عمود جديد</button>`;$('add-boxes').disabled=$('add-items').disabled=$('reset').disabled=!ready}
 const route=()=>route2(location.hash.slice(1));
-function route2(h){view=h==='items'?'items':'boxes';const st=h==='setup',of=h==='offers';$('v-list').hidden=st||of;$('v-offers').hidden=!of;$('p-boxes').style.display=view==='boxes'?'':'none';$('p-items').style.display=view==='items'?'':'none';layout('items');layout('boxes');layout('offers');$('v-setup').hidden=!st;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(st?'setup':of?'offers':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));list()}
+function route2(h){view=h==='items'?'items':'boxes';const st=h==='setup',of=h==='offers';$('v-list').hidden=st||of;$('v-offers').hidden=!of;$('two').hidden=st||of;$('p-boxes').style.display=view==='boxes'?'':'none';$('p-items').style.display=view==='items'?'':'none';layout('items');layout('boxes');layout('offers');$('v-setup').hidden=!st;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(st?'setup':of?'offers':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));list()}
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 
 let chain=Promise.resolve(),grp=null;
@@ -382,6 +390,10 @@ $('x').onclick=shut;$('dlg').addEventListener('close',()=>draft=null);$('dlg').o
 // ---- look of each table: font, row height, column widths (kept on this device)
 let look={items:{},boxes:{},offers:{}};try{const o=JSON.parse(localStorage.getItem('costs-look')||'{}');for(const v in look)look[v]={...o[v]}}catch{}
 const keep=()=>{try{localStorage.setItem('costs-look',JSON.stringify(look))}catch{}};
+// raw materials and boxes: one at a time, or side by side on a wide screen (kept on this device)
+let both=false;try{both=localStorage.getItem('costs-both')==='1'}catch{}
+function pair(){document.body.classList.toggle('both',both);$('two').setAttribute('aria-pressed',both);$('two').textContent=both?'كل جدول لوحده':'الجدولين معًا';layout('items');layout('boxes')}
+$('two').onclick=()=>{both=!both;try{localStorage.setItem('costs-both',both?'1':'0')}catch{}pair()};
 function dress(v){const L=look[v],st=$('t-'+v).style,set=(p,x)=>x?st.setProperty(p,x):st.removeProperty(p);
   set('--ff',L.ff&&`"${L.ff}","Readex Pro",Tahoma,sans-serif`);set('--fs',L.fs&&L.fs+'px');set('--rh',L.rh&&L.rh+'px');set('--al',L.al);set('--co',L.co);set('--fw',L.fw&&'600');
   const cs=getComputedStyle($('t-'+v));$('fm-'+v).querySelectorAll('[data-f]').forEach(e=>{const k=e.dataset.f;if(k==='fw')e.checked=!!L.fw;else if(e.type==='range'){e.value=L[k]||(k==='fs'?parseFloat(cs.fontSize):48);e.previousElementSibling.querySelector('.n').textContent=e.value}else e.value=L[k]||''});layout(v)}
@@ -452,9 +464,12 @@ for(const[i,k]of[['o-scope','scope'],['o-type','type']])$(i).onclick=e=>{const b
 $('o-pre').onclick=e=>{const b=e.target.closest('button');if(b){const[x,y]=b.dataset.v.split('+').map(Number);setO({x,y})}};
 for(const k of['x','y','n','price','pct'])$('o-'+k).onchange=e=>{const v=num(e.target.value),n=k==='x'||k==='n'?v||1:k==='pct'?Math.min(v,100):v;e.target.value=k==='price'?n||'':n;setO(k==='price'?{price:n,prices:{}}:{[k]:n})};
 $('q-offers').oninput=$('flt-offers').onchange=offers;
-$('t-offers').onclick=e=>{const p=e.target.closest('.hp');if(p)return renameCol('offers',p);const h=e.target.closest('[data-s]');if(h){const k=h.dataset.s;oBy=oBy?.[0]!==k?[k,1]:oBy[1]>0?[k,-1]:null;offers();$('t-offers').querySelector(`[data-s="${k}"]`).focus();return}if(e.target.closest('input,.rz'))return;const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;oOpen.has(id)?oOpen.delete(id):oOpen.add(id);offers();[...$('t-offers').querySelectorAll('tr[data-id]')].find(x=>x.dataset.id===id)?.querySelector('.nm').focus()};
+$('t-offers').onclick=e=>{const p=ren('offers',e);if(p)return renameCol('offers',p);const h=e.target.closest('[data-s]');if(h){const k=h.dataset.s;oBy=oBy?.[0]!==k?[k,1]:oBy[1]>0?[k,-1]:null;offers();$('t-offers').querySelector(`[data-s="${k}"]`).focus();return}if(e.target.closest('input,.rz'))return;const tr=e.target.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;oOpen.has(id)?oOpen.delete(id):oOpen.add(id);offers();[...$('t-offers').querySelectorAll('tr[data-id]')].find(x=>x.dataset.id===id)?.querySelector('.nm').focus()};
 $('t-offers').addEventListener('change',e=>{const i=e.target,n=num(i.value);i.value=n||'';setO({prices:{...offer().prices,[i.closest('tr').dataset.id]:n}})});
 $('t-offers').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();const A=[...$('t-offers').querySelectorAll('input')],n=A[A.indexOf(e.target)+1];n?(n.focus(),n.select()):e.target.blur()}});
+// heading names change only while the button above the table is on
+const ren=(v,e)=>$('t-'+v).classList.contains('ren')&&!e.target.closest('input')&&e.target.closest('.list>thead th')?.querySelector('.hp');
+for(const v of['items','boxes','offers'])$('rb-'+v).onclick=e=>{const on=$('t-'+v).classList.toggle('ren');e.target.setAttribute('aria-pressed',on);e.target.textContent=on?'تم، إنهاء التعديل':'تعديل أسماء الأعمدة';if(on)toast('اضغط على أي عنوان عمود وغيّر اسمه');layout(v)};
 // rename a heading; an empty name brings the original back
 function renameCol(v,p){const k=p.dataset.h;if(k.startsWith('x:'))return openCol(k.slice(2));const th=p.closest('th'),i=document.createElement('input'),d=(v==='offers'?OC:COLS[v]).find(c=>c[0]===k)[1],cur=label(v,[k,d])[1];let done=false;i.className='rn';i.value=cur;i.placeholder=d;i.setAttribute('aria-label','اسم العمود');if(th.cellIndex>th.parentNode.cells.length-3)i.style.cssText='inset-inline-start:auto;inset-inline-end:3px';th.append(i);i.focus();i.select();
   const end=save=>{if(done)return;done=true;const n=i.value.trim();i.remove();if(!save||n===cur)return;const names={...cfg().names};if(n&&n!==d)names[v+':'+k]=n;else delete names[v+':'+k];put('cfg','main',{...clean('cfg',cfg()),names});toast(n?'تم تعديل اسم العمود':'رجع الاسم الأصلي')};
@@ -478,7 +493,7 @@ document.addEventListener('focusout',()=>setTimeout(()=>{if(!document.activeElem
 let ht;
 for(const view of['boxes','items']){const T=$('t-'+view);
 T.onclick=e=>{const t=e.target,h=t.closest('[data-s]'),ed=t.closest('[data-edit]');
-  if(ed)return open(view,ed.dataset.edit);const p=t.closest('.hp');if(p)return renameCol(view,p);
+  if(ed)return open(view,ed.dataset.edit);const p=ren(view,e);if(p)return renameCol(view,p);
   if(h){const k=h.dataset.s,o=by[view];by[view]=o?.[0]!==k?[k,1]:o[1]>0?[k,-1]:null;list();T.querySelector(`[data-s="${CSS.escape(k)}"]`).focus();return}
   if(t.closest('input,textarea,.rz'))return;const tr=t.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;if(t.closest('.hs'))return hist(view,id);if(t.closest('.pn'))return rename(view,tr);
   if(view==='items'&&!t.closest('.nm'))return;
@@ -506,7 +521,7 @@ async function boot(){
   for(const k in base)db.collection(k).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;const m={};s.docs.forEach(x=>m[x.id]={...x.data()});over[k]=m;if(!s.metadata?.fromCache)got.add(k);
     if(got.size===Object.keys(base).length&&!ready){clearTimeout(slow);ready=true;say('كل تعديل يُحفظ تلقائيًا ويظهر على كل أجهزتك.')}render()},()=>{clearTimeout(slow);say('تعذّر تحميل التعديلات المحفوظة. أعد فتح الصفحة.')});
 }
-const start=h=>{if(h?.past)past=h.past;render();route();dress('items');dress('boxes');dress('offers');addEventListener('hashchange',route);boot().then(()=>{if(h?.draft){let n=0;const t=setInterval(()=>{if(ready){clearInterval(t);draft=h.draft;sheet()}else if(++n>60)clearInterval(t)},250)}})};
+const start=h=>{if(h?.past)past=h.past;render();route();pair();dress('items');dress('boxes');dress('offers');addEventListener('hashchange',route);boot().then(()=>{if(h?.draft){let n=0;const t=setInterval(()=>{if(ready){clearInterval(t);draft=h.draft;sheet()}else if(++n>60)clearInterval(t)},250)}})};
 build();window.claude?.hot?.snapshot?.(()=>({draft,past}));
 window.claude?.hot?.ready?claude.hot.ready(start):start(window.claude?.hot?.data);
 }
