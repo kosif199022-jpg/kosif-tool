@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <title>تكاليف الأصناف</title>
 <meta name="claude:search" content="حاسبة تكاليف وهوامش ربح لملحمة: أصناف اللحوم بالكيلو والبوكسات بمكوناتها. يعدّل المستخدم سعر الشراء ونسبة الهدر وسعر البيع وأوزان المكونات فيُعاد حساب التكلفة والربح فورًا، مع سعر مقترح للهامش المستهدف. واجهة عربية بلون أحمر داكن. Butcher shop cost and margin calculator, recipe costing, pricing tool.">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
@@ -43,9 +44,9 @@ nav button{margin-inline-start:auto;min-height:40px}main{padding-block:20px 80px
 .st{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:9px 0 7px;background:var(--soft)}.st i{height:100%}
 .sub{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:14px;color:var(--mute)}.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute);margin-bottom:4px}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
 </style>
-<nav><div class="w"><a href="#boxes">البوكسات</a><a href="#items">الأصناف</a><a href="#setup">الحساب</a><button id="undo" disabled>تراجع</button></div></nav>
+<nav><div class="w"><a href="#boxes">البوكسات</a><a href="#items">المواد الخام</a><a href="#setup">الحساب</a><button id="undo" disabled>تراجع</button></div></nav>
 <main class="w">
-<section id="v-list"><div class="bar"><input id="q" type="search" placeholder="ابحث بالاسم أو المكوّن" aria-label="بحث"><button class="pri" id="add"></button></div>
+<section id="v-list"><p class="m" id="what" style="margin-bottom:12px"></p><div class="bar"><input id="q" type="search" placeholder="ابحث بالاسم أو المكوّن" aria-label="بحث"><button class="pri" id="add"></button></div>
 <div class="bar2"><select id="sort" aria-label="الترتيب"><option value="ma">الأقل هامشًا أولًا</option><option value="md">الأعلى هامشًا أولًا</option><option value="pd">الأعلى ربحًا بالريال</option><option value="cd">الأعلى تكلفة</option><option value="f">ترتيب الملف</option></select>
 <select id="flt" aria-label="التصفية"><option value="">الكل</option><option value="ne">خسارة</option><option value="lo">تحت الهامش المستهدف</option><option value="ok">عند المستهدف أو أعلى</option></select></div>
 <p class="key"><span><i style="background:var(--cost)"></i>التكلفة</span><span><i style="background:var(--vat)"></i>صافي الضريبة</span><span><i style="background:var(--gain)"></i>الربح</span></p>
@@ -69,6 +70,8 @@ dialog{border:0;border-radius:14px;padding:0;width:min(620px,100%);max-height:92
 #form{padding:16px 20px}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
 .ing{display:grid;grid-template-columns:minmax(0,1fr) 84px 44px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ing p{grid-column:1/-1;display:flex;justify-content:space-between}.ing button{padding:0}
 #sug{background:var(--soft);border-radius:8px;padding:10px 14px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.nw{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:6px}
+#tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:10px}#tools label{display:flex;align-items:center;gap:8px}#tools input{width:96px}
 .imp{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 #foot{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px}#foot .pri{flex:1}
 #toast{position:fixed;inset-inline:16px;bottom:16px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;z-index:9}
@@ -166,11 +169,11 @@ const strip=r=>{if(r.gain<0||!r.price)return'<div class="st"><i style="width:100
 const ingName=g=>g.as||S.items[g.i]?.name||'صنف محذوف';
 function list(){
   const bx=view==='boxes',norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase(),q=norm($('q').value.trim()),f=$('flt').value,s=$('sort').value;
-  $('add').textContent=bx?'بوكس جديد':'صنف جديد';
+  $('add').textContent=bx?'بوكس جديد':'مادة خام جديدة';$('what').textContent=bx?'كل بوكس خليط من مواد خام، وتكلفته مجموع تكلفة مكوناته.':'المواد الخام اللي تتكوّن منها البوكسات. أي تعديل هنا يغيّر كل بوكس يستخدمها.';const used={};if(!bx)all('boxes').forEach(b=>new Set(b.ing.map(g=>g.i)).forEach(i=>used[i]=(used[i]||0)+1));
   let L=all(view).map(x=>({x,r:bx?bRes(x):iRes(x)}));
-  L=L.filter(({x,r})=>(!q||norm(x.name+(bx?' '+x.ing.map(ingName).join(' '):'')).includes(q))&&(!f||cls(r.mg)===f));
+  L=L.filter(({x,r})=>(!q||norm(x.name+(bx?' '+x.ing.map(ingName).join(' '):'')).includes(q))&&(!f||((bx||x.price)&&cls(r.mg)===f)));
   L.sort((a,b)=>({ma:a.r.mg-b.r.mg,md:b.r.mg-a.r.mg,pd:b.r.gain-a.r.gain,cd:b.r.cost-a.r.cost,f:a.x.o-b.x.o})[s]);
-  $('list').innerHTML=L.map(({x,r})=>`<button class="row" data-id="${esc(x.id)}"><span class="top"><strong>${esc(x.name)}</strong><b class="${col(r.mg)}">${pc(r.mg)}</b></span>${strip(r)}<span class="sub"><span>البيع ${fm(r.price)}</span><span>التكلفة ${fm(r.cost)}</span><span>${r.gain<0?'الخسارة':'الربح'} <span class="${r.gain<0?'l':'g'}">${fm(Math.abs(r.gain))}</span></span>${bx?`<span>${fm(x.ing.reduce((s,g)=>s+g.w,0))} كجم</span>`:x.waste?`<span>هدر ${fm(x.waste*100)}%</span>`:''}${!bx&&!x.buy?'<span class="l">بدون سعر شراء</span>':''}</span></button>`).join('')||'<p class="m">لا توجد نتائج. غيّر البحث أو التصفية.</p>';
+  $('list').innerHTML=L.map(({x,r})=>!bx&&!x.price?`<button class="row" data-id="${esc(x.id)}"><span class="top"><strong>${esc(x.name)}</strong><span class="m">للخلطات فقط</span></span><span class="sub"><span>تكلفة الكيلو ${fm(r.cost)}</span><span>بدون سعر بيع</span><span>${used[x.id]?'يدخل في '+count(used[x.id],'بوكس واحد','بوكسين','بوكسات','بوكس'):'غير مستخدم في بوكس'}</span></span></button>`:`<button class="row" data-id="${esc(x.id)}"><span class="top"><strong>${esc(x.name)}</strong><b class="${col(r.mg)}">${pc(r.mg)}</b></span>${strip(r)}<span class="sub"><span>البيع ${fm(r.price)}</span><span>التكلفة ${fm(r.cost)}</span><span>${r.gain<0?'الخسارة':'الربح'} <span class="${r.gain<0?'l':'g'}">${fm(Math.abs(r.gain))}</span></span>${bx?`<span>${fm(x.ing.reduce((s,g)=>s+g.w,0))} كجم</span>`:x.waste?`<span>هدر ${fm(x.waste*100)}%</span>`:''}${bx?'':`<span>${used[x.id]?'يدخل في '+count(used[x.id],'بوكس واحد','بوكسين','بوكسات','بوكس'):'غير مستخدم في بوكس'}</span>`}${!bx&&!x.buy?'<span class="l">بدون سعر شراء</span>':''}</span>${bx?`<span class="sub">${x.ing.map(g=>`<span>${esc(ingName(g))} ${fm(g.w)}</span>`).join('')}</span>`:''}</button>`).join('')||'<p class="m">لا توجد نتائج. غيّر البحث أو التصفية.</p>';
 }
 function render(){build();head();list();for(const[k,i]of[['target','s-target'],['dish','s-dish'],['ship','s-ship'],['base','s-base']])if(document.activeElement!==$(i))$(i).value=cfg()[k];$('undo').disabled=!past.length;$('add').disabled=$('reset').disabled=!ready}
 function route(){const h=location.hash.slice(1);view=h==='items'?'items':'boxes';const st=h==='setup';$('v-list').hidden=st;$('v-setup').hidden=!st;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(st?'setup':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));list()}
@@ -188,34 +191,38 @@ function put(k,id,val,log=true){ // val: record, {gone:true}, or null = back to 
 const strip2=(k,d)=>({...clean(k,d),o:d.o??999});
 $('undo').onclick=()=>{const p=past.pop();if(p){put(p[0],p[1],p[2],false);toast('تم التراجع')}};
 
-function open(k,id){if(!ready)return toast('انتظر تحميل التعديلات المحفوظة');const o=id?S[k][id]:{o:Date.now(),name:'',price:0,...(k==='items'?{buy:0,waste:0}:{dishes:0,ing:[]})};draft={k,id,d:JSON.parse(JSON.stringify(o))};sheet()}
+function open(k,id){if(!ready)return toast('انتظر تحميل التعديلات المحفوظة');const o=id?S[k][id]:{o:Date.now(),name:'',price:0,...(k==='items'?{buy:0,waste:0}:{dishes:0,ing:[]})};draft={k,id,x:{},d:JSON.parse(JSON.stringify(o))};sheet()}
+const raw=()=>({...S.items,...draft.x}),tot=()=>draft.d.ing.reduce((s,g)=>s+g.w,0);
 function sheet(){
   const{k,id,d}=draft,v=n=>n?r2(n*1e4)/1e4:'';
   const f=(i,l,val,x='')=>`<div class="f"><label for="${i}">${l}</label><input id="${i}" value="${esc(val)}" ${x}></div>`,dec='inputmode="decimal" placeholder="0"';
-  $('form').innerHTML=f('d-name','الاسم',d.name)+(k==='boxes'?`<div class="two">${f('d-price','سعر البيع شامل الضريبة',v(d.price),dec)}${f('d-dishes','عدد الصحون',v(d.dishes),dec)}</div><label>المكونات بالكيلو</label><div id="ings"></div><button id="more" style="margin-top:10px">إضافة مكوّن</button><div id="sug"></div>`
+  $('form').innerHTML=f('d-name','الاسم',d.name)+(k==='boxes'?`<div class="two">${f('d-price','سعر البيع شامل الضريبة',v(d.price),dec)}${f('d-dishes','عدد الصحون',v(d.dishes),dec)}</div><label>المكونات بالكيلو</label><div id="ings"></div><div id="tools"><button id="more">إضافة مكوّن</button><label>الوزن الكلي كجم <input id="d-tot" inputmode="decimal"></label></div><p class="m">غيّر الوزن الكلي والمكونات تكبر أو تصغر بنفس النسب.</p><div id="sug"></div>`
    :`<div class="two">${f('d-price','سعر بيع الكيلو شامل الضريبة',v(d.price),dec)}${f('d-buy','سعر الشراء شامل الضريبة',v(d.buy),dec)}${f('d-waste','نسبة الهدر %',v(d.waste*100),dec)}</div><button id="vat">سعر الشراء بدون ضريبة؟ أضف 15%</button><div id="sug"></div><div id="imp"></div>`);
   $('dup').hidden=$('del').hidden=!id;$('del').textContent='حذف';if(k==='boxes')ings();calc();if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
 }
-function ings(){const I=all('items').sort((a,b)=>a.o-b.o);$('ings').innerHTML=draft.d.ing.map((g,n)=>`<div class="ing" data-n="${n}"><select id="g-i${n}" aria-label="الصنف">${S.items[g.i]?'':'<option value="">صنف محذوف</option>'}${I.map(i=>`<option value="${esc(i.id)}" ${i.id===g.i?'selected':''}>${esc(i.name)}</option>`).join('')}</select><input id="g-w${n}" inputmode="decimal" placeholder="كجم" aria-label="الوزن كجم" value="${g.w||''}"><button aria-label="إزالة المكوّن">×</button><p class="m"><span>${g.as&&g.as!==S.items[g.i]?.name?'في الملف: '+esc(g.as):''}</span><span class="lc"></span></p></div>`).join('')}
+function ings(){const R=raw(),I=Object.values(R).sort((a,b)=>a.o-b.o);$('ings').innerHTML=draft.d.ing.map((g,n)=>`<div class="ing" data-n="${n}"><select id="g-i${n}" aria-label="الصنف">${R[g.i]?'':'<option value="">صنف محذوف</option>'}${I.map(i=>`<option value="${esc(i.id)}" ${i.id===g.i?'selected':''}>${esc(i.name||'مادة جديدة')}</option>`).join('')}<option value="+">+ مادة خام جديدة</option></select><input id="g-w${n}" inputmode="decimal" placeholder="كجم" aria-label="الوزن كجم" value="${g.w||''}"><button aria-label="إزالة المكوّن">×</button>${draft.x[g.i]?`<div class="nw"><input id="n-n${n}" placeholder="اسم المادة الخام" aria-label="اسم المادة الخام" value="${esc(draft.x[g.i].name)}"><input id="n-b${n}" inputmode="decimal" placeholder="شراء الكيلو" aria-label="سعر شراء الكيلو شامل الضريبة" value="${draft.x[g.i].buy||''}"></div>`:''}<p class="m"><span>${g.as&&g.as!==S.items[g.i]?.name?'في الملف: '+esc(g.as):''}</span><span class="lc"></span></p></div>`).join('')}
 function calc(){
-  const{k,id,d}=draft,r=k==='boxes'?bRes(d):iRes(d),nd=need(r.cost);
-  $('res').innerHTML=`<div class="top"><strong>${esc(d.name||(k==='boxes'?'بوكس جديد':'صنف جديد'))}</strong><b>${pc(r.mg)}</b></div><div class="sub"><span>${k==='boxes'?'التكلفة':'تكلفة الكيلو'} ${fm(r.cost)}</span><span>${r.gain<0?'الخسارة':'الربح'} ${fm(Math.abs(r.gain))}</span><span>صافي الضريبة ${fm(r.vat)}</span></div>`;
+  const{k,id,d}=draft,r=k==='boxes'?bRes(d,raw()):iRes(d),nd=need(r.cost);
+  $('res').innerHTML=`<div class="top"><strong>${esc(d.name||(k==='boxes'?'بوكس جديد':'مادة خام جديدة'))}</strong><b>${pc(r.mg)}</b></div><div class="sub"><span>${k==='boxes'?'التكلفة':'تكلفة الكيلو'} ${fm(r.cost)}</span><span>${r.gain<0?'الخسارة':'الربح'} ${fm(Math.abs(r.gain))}</span><span>صافي الضريبة ${fm(r.vat)}</span></div>`;
+  if(k==='items'&&!d.price)$('res').innerHTML=`<div class="top"><strong>${esc(d.name||'مادة خام جديدة')}</strong><b>${fm(r.cost)}</b></div><div class="sub"><span>تكلفة الكيلو بالريال، بدون سعر بيع</span></div>`;
   $('sug').innerHTML=nd?`<span>لهامش ${cfg().target}% سعر البيع <strong>${fm(nd)}</strong> ريال</span><button id="use">طبّق السعر</button>`:'الهامش المستهدف أعلى من الممكن حسابيًا.';
-  if(k==='boxes')document.querySelectorAll('.lc').forEach((e,n)=>{const g=d.ing[n],c=g.w*kilo(S.items[g.i]);e.innerHTML=`${fm(c)} ريال، ${pc(r.cost?c/r.cost:0)} من التكلفة`});
+  if(k==='boxes'&&document.activeElement!==$('d-tot'))$('d-tot').value=tot()?r2(tot()*10)/10:'';
+  if(k==='boxes')document.querySelectorAll('.lc').forEach((e,n)=>{const g=d.ing[n],c=g.w*kilo(raw()[g.i]);e.innerHTML=`${fm(c)} ريال، ${pc(r.cost?c/r.cost:0)} من التكلفة`});
   else{const u=all('boxes').filter(b=>b.ing.some(g=>g.i===id)),n={...S.items,[id]:d};$('imp').innerHTML=u.length?`<label>أثره على البوكسات (${u.length})</label>`+u.map(b=>{const a=bRes(b),z=bRes(b,n),ch=Math.abs(a.mg-z.mg)>1e-6;return`<div class="imp"><span>${esc(b.name)}</span><span>${ch?pc(a.mg)+' ← ':''}<b class="${col(z.mg)}">${pc(z.mg)}</b></span></div>`}).join(''):'<p class="m">غير مستخدم في أي بوكس.</p>'}
 }
-$('form').addEventListener('input',e=>{const d=draft.d,t=e.target,n=t.closest('.ing')?.dataset.n;
-  if(n!=null){const g=d.ing[n];if(t.tagName==='SELECT'){g.i=t.value;g.as='';ings()}else g.w=num(t.value)}
+$('form').addEventListener('input',e=>{const d=draft.d,t=e.target;if(t.id!=='d-tot')draft.b=null;const n=t.closest('.ing')?.dataset.n;
+  if(n!=null){const g=d.ing[n];if(t.tagName==='SELECT'){g.as='';if(t.value==='+'){g.i=nid('items')+n;draft.x[g.i]={id:g.i,o:Date.now(),name:'',price:0,buy:0,waste:0};ings();$('n-n'+n).focus()}else{g.i=t.value;ings()}}else if(t.id.startsWith('n-n'))draft.x[g.i].name=t.value;else if(t.id.startsWith('n-b'))draft.x[g.i].buy=num(t.value);else g.w=num(t.value)}
+  else if(t.id==='d-tot'){const v=num(t.value);if(!v||!d.ing.length)return;draft.b??=d.ing.map(g=>g.w);const s=draft.b.reduce((a,c)=>a+c,0);if(!s)return;d.ing.forEach((g,i)=>{g.w=Math.round(draft.b[i]*v/s*1000)/1000;$('g-w'+i).value=g.w})}
   else if(t.id==='d-name')d.name=t.value;else d[t.id.slice(2)]=t.id==='d-waste'?num(t.value)/100:num(t.value);calc()});
-$('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=draft.d,n=b.closest('.ing')?.dataset.n;
+$('form').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;draft.b=null;const d=draft.d,n=b.closest('.ing')?.dataset.n;
   if(n!=null){d.ing.splice(n,1);ings();calc()}
   else if(b.id==='more'){const f=all('items').sort((a,c)=>a.o-c.o)[0];if(!f)return toast('أضف صنفًا أولًا');d.ing.push({i:f.id,w:0,as:''});ings();calc();$('g-i'+(d.ing.length-1)).focus()}
   else if(b.id==='vat'){d.buy=r2(d.buy*1.15);$('d-buy').value=d.buy||'';calc()}
-  else if(b.id==='use'){const{k}=draft;d.price=need(k==='boxes'?bRes(d).cost:kilo(d));$('d-price').value=d.price;calc()}});
+  else if(b.id==='use'){const{k}=draft;d.price=need(k==='boxes'?bRes(d,raw()).cost:kilo(d));$('d-price').value=d.price;calc()}});
 const nid=k=>(k==='boxes'?'b':'i')+Date.now().toString(36);
 const shut=()=>{draft=null;$('dlg').close()};
-$('ok').onclick=()=>{const{k,id,d}=draft;if(!d.name.trim()){toast('اكتب الاسم أولًا');$('d-name').focus();return}d.name=d.name.trim();if(k==='boxes')d.ing=d.ing.filter(g=>g.w>0);put(k,id||nid(k),strip2(k,d));shut();toast('تم الحفظ'+(db||local?'':' لهذه الجلسة فقط'))};
-$('dup').onclick=()=>{draft={k:draft.k,id:null,d:{...draft.d,name:draft.d.name+' (نسخة)',o:Date.now()}};sheet()};
+$('ok').onclick=()=>{const{k,id,d}=draft;if(!d.name.trim()){toast('اكتب الاسم أولًا');$('d-name').focus();return}d.name=d.name.trim();if(k==='boxes'){d.ing=d.ing.filter(g=>g.w>0);const N=d.ing.map(g=>draft.x[g.i]).filter(Boolean);if(N.some(i=>!i.name.trim()))return toast('اكتب اسم المادة الخام الجديدة');new Set(N).forEach(i=>put('items',i.id,strip2('items',i)))}put(k,id||nid(k),strip2(k,d));shut();toast('تم الحفظ'+(db||local?'':' لهذه الجلسة فقط'))};
+$('dup').onclick=()=>{draft={k:draft.k,x:draft.x,id:null,d:{...draft.d,name:draft.d.name+' (نسخة)',o:Date.now()}};sheet()};
 $('del').onclick=()=>{const{k,id}=draft;if(k==='items'){const u=all('boxes').filter(b=>b.ing.some(g=>g.i===id)).length;if(u)return toast('لا يُحذف: مستخدم في '+count(u,'بوكس واحد','بوكسين','بوكسات','بوكس'))}
   put(k,id,{gone:true});shut();toast('حُذف. يمكنك الضغط على تراجع.')};
 $('x').onclick=shut;$('dlg').addEventListener('close',()=>draft=null);$('dlg').onclick=e=>{if(e.target===$('dlg'))shut()};
