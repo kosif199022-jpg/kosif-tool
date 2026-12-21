@@ -18,14 +18,14 @@
     "h": 1334
   },
   "aspect_label": "4:5",
-  "rank": 234,
+  "rank": 106,
   "published": "2026-10-23",
   "model": null,
   "effort": null,
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 114,
+  "source_prompt_words": 118,
   "listed": true,
   "skill": "styles/pm-bonsaixbt-7e98df/SKILL.md",
   "playbooks": [

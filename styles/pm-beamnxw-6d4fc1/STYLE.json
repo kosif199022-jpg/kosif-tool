@@ -19,14 +19,14 @@
     "h": 1728
   },
   "aspect_label": "4:5",
-  "rank": 150,
+  "rank": 15,
   "published": "2026-10-22",
   "model": null,
   "effort": null,
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 114,
+  "source_prompt_words": 118,
   "listed": true,
   "skill": "styles/pm-beamnxw-6d4fc1/SKILL.md",
   "playbooks": [

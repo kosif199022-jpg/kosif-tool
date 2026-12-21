@@ -14,7 +14,7 @@ description: Create a new video using the motion design language referenced at t
 - Reference aspect: other (1440×1152)
 - Technologies named by the source: CSS, WebGL
 - Creator's public prompt length: about 1219 words (not reproduced here)
-- Popularity rank on source library: #72
+- Popularity rank on source library: #162
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

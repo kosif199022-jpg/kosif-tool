@@ -13,7 +13,7 @@ description: An 18.5-second product overview: a mint particle ring on black coll
 - Published on source: 2026-09-28 · credited model: Opus 5.5 · effort: Max
 - Reference aspect: 16:9 (1920×1080)
 - Creator's public prompt length: about 25 words (not reproduced here)
-- Popularity rank on source library: #121
+- Popularity rank on source library: #288
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

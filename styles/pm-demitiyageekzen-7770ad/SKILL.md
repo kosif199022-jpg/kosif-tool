@@ -14,7 +14,7 @@ description: A calm 30-second river panorama from a locked water-level view: a p
 - Reference aspect: 16:9 (1920×1080)
 - Technologies named by the source: HTML
 - Creator's public prompt length: about 43 words (not reproduced here)
-- Popularity rank on source library: #16
+- Popularity rank on source library: #177
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

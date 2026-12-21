@@ -17,14 +17,14 @@
     "h": 1728
   },
   "aspect_label": "4:5",
-  "rank": 225,
+  "rank": 97,
   "published": "2026-10-24",
   "model": null,
   "effort": null,
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 107,
+  "source_prompt_words": 111,
   "listed": true,
   "skill": "styles/pm-le0xet-da422b/SKILL.md",
   "playbooks": [

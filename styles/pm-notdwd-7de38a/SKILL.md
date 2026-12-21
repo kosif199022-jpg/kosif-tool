@@ -14,7 +14,7 @@ description: A short square product-launch spot (about 12 s) for a video-course 
 - Reference aspect: 1:1 (1080×1080)
 - Technologies named by the source: CSS, HTML, SVG
 - Creator's public prompt length: about 1833 words (not reproduced here)
-- Popularity rank on source library: #19
+- Popularity rank on source library: #180
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

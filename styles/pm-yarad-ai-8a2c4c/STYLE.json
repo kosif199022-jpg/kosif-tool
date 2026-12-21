@@ -19,14 +19,14 @@
     "h": 1334
   },
   "aspect_label": "4:5",
-  "rank": 232,
+  "rank": 104,
   "published": "2026-10-24",
   "model": null,
   "effort": null,
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 100,
+  "source_prompt_words": 104,
   "listed": true,
   "skill": "styles/pm-yarad-ai-8a2c4c/SKILL.md",
   "playbooks": [

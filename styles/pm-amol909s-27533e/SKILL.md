@@ -13,7 +13,7 @@ description: A 20-second app showreel on warm soft-lit paper: a square logo buil
 - Published on source: 2026-09-25 · credited model: Opus 5.5 · effort: Medium
 - Reference aspect: 16:9 (1280×720)
 - Creator's public prompt length: about 43 words (not reproduced here)
-- Popularity rank on source library: #117
+- Popularity rank on source library: #284
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

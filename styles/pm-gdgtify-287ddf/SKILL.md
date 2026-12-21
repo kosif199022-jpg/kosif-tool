@@ -14,7 +14,7 @@ description: A 20 s square kinetic-type piece on deep forest green where huge cr
 - Reference aspect: 1:1 (1080×1080)
 - Technologies named by the source: CSS, Canvas, HTML, SVG
 - Creator's public prompt length: about 648 words (not reproduced here)
-- Popularity rank on source library: #38
+- Popularity rank on source library: #199
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

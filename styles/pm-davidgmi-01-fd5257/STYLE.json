@@ -20,12 +20,12 @@
     "h": 1080
   },
   "aspect_label": "16:9",
-  "rank": 230,
+  "rank": 102,
   "published": "2026-10-23",
   "model": null,
   "effort": null,
   "tech": [],
-  "source_prompt_words": 94,
+  "source_prompt_words": 98,
   "listed": true,
   "skill": "styles/pm-davidgmi-01-fd5257/SKILL.md",
   "playbooks": [
