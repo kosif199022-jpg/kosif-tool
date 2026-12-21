@@ -5,12 +5,12 @@
 <meta name="claude:search" content="حاسبة تكاليف وهوامش ربح لملحمة: أصناف اللحوم بالكيلو والبوكسات بمكوناتها. يعدّل المستخدم سعر الشراء ونسبة الهدر وسعر البيع وأوزان المكونات فيُعاد حساب التكلفة والربح فورًا، مع سعر مقترح للهامش المستهدف. واجهة عربية بلون أحمر داكن. Butcher shop cost and margin calculator, recipe costing, pricing tool.">
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0d);--ink:light-dark(#2a0a10,#fbeae6);--mute:light-dark(#74525a,#c9a3a6);--line:light-dark(#efd9d7,#46232a);--soft:light-dark(#fdf0ee,#2a1217);--meat:#8c1226;--deep:light-dark(#8c1226,#f09aa2);--cost:light-dark(#8c1226,#c23a4d);--vat:light-dark(#f3b3b0,#7b4a50);--gain:light-dark(#1c7a43,#58c283);--loss:light-dark(#c4122b,#ff7a80)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b0a0d);--ink:light-dark(#2a0a10,#fbeae6);--mute:light-dark(#74525a,#c9a3a6);--line:light-dark(#efd9d7,#46232a);--soft:light-dark(#fdf0ee,#2a1217);--meat:#8c1226;--deep:light-dark(#8c1226,#f09aa2);--cost:light-dark(#8c1226,#c23a4d);--vat:light-dark(#f3b3b0,#7b4a50);--gain:light-dark(#1c7a43,#58c283);--loss:light-dark(#c4122b,#ff7a80);--grid:light-dark(#e3bfbc,#5a2f37);--edit:light-dark(#fffbe8,#33241a);--okb:light-dark(#dff3e5,#17382a);--lob:light-dark(#fde6e2,#43222a);--neb:light-dark(#c4122b,#c4122b)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
 h1,h2{font-family:Lalezar,"Readex Pro",Tahoma,sans-serif;font-weight:400;line-height:1.15;margin:0}p{margin:0}
-.w{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.w{padding-inline:clamp(10px,1.8vw,32px)}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:6px 16px}
 button:disabled{opacity:.5;cursor:default}button.pri{background:var(--meat);border-color:var(--meat);color:#fff}
@@ -20,10 +20,10 @@ input,select{width:100%;min-height:44px;font-size:16px;border:1px solid var(--li
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--meat);color:#fff}header .w{padding-block:22px 18px}
+header{background:var(--meat);color:#fff}header .w{padding-block:16px 14px;display:grid;gap:4px 48px}@media(min-width:900px){header .w{grid-template-columns:minmax(300px,2fr) 5fr;align-items:center}}
 header h1{font-size:clamp(34px,6vw,52px)}#find{font-size:17px;max-width:60ch;color:#ffe3df}
-#sum{display:flex;flex-wrap:wrap;gap:6px 36px;margin-top:12px}#sum div{display:flex;flex-direction:column;font-size:14px;color:#ffd0cc}#sum b{font:400 34px/1.1 Lalezar,sans-serif;color:#fff}
-#chart{position:relative;height:clamp(190px,30vw,270px);margin-top:20px;display:flex;gap:clamp(2px,.5vw,7px)}
+#sum{display:flex;flex-wrap:wrap;gap:4px clamp(14px,4vw,36px);margin-top:10px}#sum div{flex:0 1 auto;max-width:33%;line-height:1.35;display:flex;flex-direction:column;font-size:14px;color:#ffd0cc}#sum b{font:400 34px/1.1 Lalezar,sans-serif;color:#fff}
+#chart{position:relative;height:clamp(150px,17vw,210px);margin-top:14px;display:flex;gap:clamp(2px,.5vw,7px)}
 #chart button{all:unset;flex:1;position:relative;cursor:pointer}#chart button:focus-visible{outline:3px solid #fff}
 #chart i{position:absolute;inset-inline:0;background:#fff1ea;border-radius:3px 3px 0 0}#chart .lo i{background:#ee8f92}#chart .ne i{background:#1c0306;border-radius:0 0 3px 3px}#chart button:hover i{opacity:.75}
 #chart span{position:absolute;font-size:13px;white-space:nowrap;line-height:1.3;pointer-events:none}
@@ -31,28 +31,41 @@ header h1{font-size:clamp(34px,6vw,52px)}#find{font-size:17px;max-width:60ch;col
 #chart hr{position:absolute;inset-inline:0;margin:0;border:0;border-top:1px solid #ffffff90;pointer-events:none}#chart hr.t{border-top:2px dashed #fff}
 #cap{font-size:14px;color:#ffd0cc;margin-top:8px}
 </style>
-<header><div class="w"><h1>تكاليف الأصناف</h1><p id="find"></p><div id="sum"></div>
-<div id="chart"></div><p id="cap">هامش ربح كل بوكس من الأعلى للأقل. اضغط أي عمود لتشوف تفاصيل البوكس.</p></div></header>
+<header><div class="w"><div><h1>تكاليف الأصناف</h1><p id="find"></p><div id="sum"></div></div>
+<div><div id="chart"></div><p id="cap">هامش ربح كل بوكس من الأعلى للأقل. اضغط أي عمود لتشوف تفاصيل البوكس.</p></div></div></header>
 <style>
 nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}nav .w{display:flex;gap:4px;align-items:center}
 nav a{color:var(--mute);text-decoration:none;padding:12px 12px 9px;border-bottom:3px solid transparent;font-weight:500}nav a[aria-current]{color:var(--deep);border-color:var(--deep)}
 nav button{margin-inline-start:auto;min-height:40px}main{padding-block:20px 80px}
-.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;margin-bottom:8px}.bar2{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.bar2 select{width:auto;flex:1 1 130px;max-width:260px}
-.scroll{overflow-x:auto}#list{width:100%;border-collapse:collapse;font-size:15px}
-#list th{text-align:start;font-weight:500;color:var(--mute);border-bottom:2px solid var(--deep);padding:0 3px;vertical-align:bottom}#list th button{border:0;background:none;padding:4px 0;min-height:44px;text-align:start;font-size:14px;line-height:1.3;color:inherit}#list th[aria-sort] button{color:var(--deep);font-weight:600}
-#list>tbody>tr>td{border-bottom:1px solid var(--line);padding:8px 3px}#list>tbody>tr:not(.det):hover{background:var(--soft)}
-.nm{border:0;background:none;padding:4px 0;text-align:start;font-weight:600;line-height:1.35;width:100%}.bx tr:not(.det){cursor:pointer}.nm::before{content:"";display:inline-block;border:5px solid transparent;border-inline-start-color:var(--deep);border-inline-end:0;margin-inline-end:7px}.nm[aria-expanded=true]::before{transform:rotate(90deg)}.it .nm::before{display:none}.it .nm{text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
-.it input{min-height:42px;padding:4px 5px;width:100%;min-width:52px;max-width:110px;direction:ltr;text-align:center}.it td:nth-child(3) input{min-width:44px}.mg{font-weight:600}
-.det>td{background:var(--soft);padding:14px 12px 16px!important}.det table{width:100%;border-collapse:collapse;font-size:14px}.det th{border-bottom:1px solid var(--line)!important;padding:4px 3px!important;font-size:13px}.det td td{padding:6px 3px;border-bottom:1px solid var(--line)}.det tfoot td{font-weight:600;border:0}
+.wid{display:none}.ph{display:flex;justify-content:space-between;align-items:center;gap:12px}.ph h2{font-size:28px}.pan>.m{margin:2px 0 10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;margin-bottom:10px}
+@media(min-width:1100px){nav:has(a.nar[aria-current]) a[href="#boxes"]{color:var(--deep);border-color:var(--deep)}.wid{display:inline}.nar{display:none}#v-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,1.8vw,32px)}#v-list .pan{display:block!important}#v-list .scroll{max-height:calc(100dvh - 220px);min-height:360px;overflow:auto}.list thead th{position:sticky;top:0;z-index:1}}
+#v-list[hidden]{display:none}main{padding-bottom:28px!important}
+.scroll{overflow-x:auto;border:1px solid var(--meat);border-radius:10px}
+.list{width:100%;border-collapse:separate;border-spacing:0;font-size:15px}
+.list>thead th{background:var(--meat);color:#fff;padding:0 4px;border-inline-start:1px solid #ffffff40;text-align:center}.list>thead th:first-child{text-align:start;border:0;padding-inline-start:10px}
+.list>thead button{border:0;background:none;color:inherit;padding:6px 0;min-height:46px;font-size:14px;font-weight:600;line-height:1.3;width:100%;text-align:inherit}.list>thead button:focus-visible{outline-color:#fff;outline-offset:-3px}
+.list>tbody>tr>td{border-top:1px solid var(--grid);border-inline-start:1px solid var(--grid);padding:9px 4px;text-align:center;height:48px}.list>tbody>tr>td:first-child{border-inline-start:0;text-align:start;padding-inline:10px 4px}
+.list>tbody>tr.z>td{background:var(--soft)}.list>tbody>tr[data-id]:hover>td{box-shadow:inset 0 0 0 99px light-dark(#8c12260d,#ffffff0d)}
+.list td.mg{font-weight:600}.list td.mg.ok{background:var(--okb)}.list td.mg.lo{background:var(--lob)}.list td.mg.ne{background:var(--neb)}.list td.mg.ne *{color:#fff}
+.nm{border:0;background:none;padding:0;min-height:0;text-align:start;font-weight:600;line-height:1.35;width:100%}.bx tr[data-id]{cursor:pointer}.bx .nm::before{content:"";display:inline-block;border:5px solid transparent;border-inline-start-color:var(--deep);border-inline-end:0;margin-inline-end:7px}.nm[aria-expanded=true]::before{transform:rotate(90deg)}
+.it tr[data-id]>td.e{padding:0;background:var(--edit)}.it input{min-height:48px;height:100%;padding:2px;width:100%;min-width:46px;border:0;border-radius:0;background:none;direction:ltr;text-align:center}.it input:hover{box-shadow:inset 0 0 0 1px var(--deep)}.it input:focus{outline:3px solid var(--deep);outline-offset:-3px}
+.hit>td{animation:hit 2.6s ease-out}@keyframes hit{0%,45%{background:#ffd9a0;color:#2a0a10}}
+.det>td{background:var(--bg)!important;padding:12px!important;text-align:start!important}.det table{width:100%;border-collapse:collapse;font-size:14px}.det th,.det td td{border:1px solid var(--grid);padding:6px 5px;text-align:center}.det th{background:var(--soft);font-weight:600;font-size:13px}.det th:first-child,.det td td:first-child{text-align:start}.det tfoot td{font-weight:600;background:var(--soft)}
 .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.top b{font:400 25px/1 Lalezar,sans-serif}
 .st{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 8px}.st i{height:100%}.key,.sub{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}.det .acts{margin-top:14px;align-items:center}
-@media(max-width:600px){#list{font-size:14px}.nm{font-size:14px}.bx td:first-child{width:34%}.it td:first-child{width:25%}.it .nm{font-size:13.5px}}
+@media(max-width:600px){.list{font-size:14px}.list>thead button{font-size:13px}.nm{font-size:13.5px}.bx td:first-child{width:34%}.it td:first-child{width:25%;padding-inline-start:7px!important}}
 </style>
-<nav><div class="w"><a href="#boxes">البوكسات</a><a href="#items">المواد الخام</a><a href="#setup">الحساب</a><button id="undo" disabled>تراجع</button></div></nav>
+<nav><div class="w"><a href="#boxes"><span class="nar">البوكسات</span><span class="wid">المواد الخام والبوكسات</span></a><a href="#items" class="nar">المواد الخام</a><a href="#setup">الحساب</a><button id="undo" disabled>تراجع</button></div></nav>
 <main class="w">
-<section id="v-list"><p class="m" id="what" style="margin-bottom:12px"></p><div class="bar"><input id="q" type="search" placeholder="ابحث بالاسم أو المكوّن" aria-label="بحث"><button class="pri" id="add"></button></div>
-<div class="bar2"><select id="flt" aria-label="التصفية"><option value="">الكل</option><option value="ne">خسارة</option><option value="lo">تحت الهامش المستهدف</option><option value="ok">عند المستهدف أو أعلى</option></select></div>
-<div class="scroll"><table id="list"></table></div></section>
+<section id="v-list">
+<div class="pan" id="p-items"><div class="ph"><h2>المواد الخام</h2><button class="pri" id="add-items">إضافة</button></div><p class="m" id="what-items"></p>
+<div class="bar"><input id="q-items" type="search" placeholder="ابحث عن مادة" aria-label="بحث في المواد الخام"><select id="flt-items" aria-label="تصفية المواد الخام"><option value="">كل الهوامش</option><option value="ne">خسارة</option><option value="lo">تحت المستهدف</option><option value="ok">عند المستهدف أو أعلى</option></select></div>
+<div class="scroll"><table class="list it" id="t-items"></table></div></div>
+<div class="pan" id="p-boxes"><div class="ph"><h2>البوكسات</h2><button class="pri" id="add-boxes">إضافة</button></div><p class="m" id="what-boxes"></p>
+<div class="bar"><input id="q-boxes" type="search" placeholder="ابحث باسم البوكس أو المكوّن" aria-label="بحث في البوكسات"><select id="flt-boxes" aria-label="تصفية البوكسات"><option value="">كل الهوامش</option><option value="ne">خسارة</option><option value="lo">تحت المستهدف</option><option value="ok">عند المستهدف أو أعلى</option></select></div>
+<div class="scroll"><table class="list bx" id="t-boxes"></table></div></div>
+</section>
 <style>
 #v-setup{display:grid;gap:22px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}#v-setup[hidden]{display:none}#v-setup h2{font-size:26px;margin-bottom:10px}
 label{display:block;font-weight:500;font-size:15px}label+.m{margin-top:2px}.f{margin-bottom:16px}.f input,.f select{margin-top:4px}.acts{display:flex;flex-wrap:wrap;gap:8px}
@@ -171,34 +184,34 @@ const strip=r=>{if(r.gain<0||!r.price)return'<div class="st"><i style="width:100
 const ingName=g=>g.as||S.items[g.i]?.name||'صنف محذوف';
 const usedBy=id=>all('boxes').filter(b=>b.ing.some(g=>g.i===id)).length,nBox=n=>count(n,'بوكس واحد','بوكسين','بوكسات','بوكس');
 const COLS={boxes:[['name','البوكس'],['price','البيع'],['cost','التكلفة'],['gain','الربح'],['mg','الهامش']],items:[['name','المادة الخام'],['buy','الشراء'],['waste','الهدر %'],['cost','تكلفة الكيلو'],['price','البيع'],['mg','الهامش']]};
-const by={boxes:null,items:null},shown=new Set();let sig='';const dash='<span class="m">—</span>';
-const mgCell=(x,r)=>view==='items'&&!x.price?dash:`<span class="${col(r.mg)}">${pc(r.mg)}</span>`;
+const by={boxes:null,items:null},shown=new Set();const sig={},hit=new Set(),mgc=(x,r)=>!x.ing&&!x.price?'':cls(r.mg);const dash='<span class="m">—</span>';
+const mgCell=(x,r)=>!x.ing&&!x.price?dash:`<span class="${col(r.mg)}">${pc(r.mg)}</span>`;
 function detail(b,r){
   const nd=need(r.cost),ex=b.dishes*cfg().dish+cfg().ship;
   return`<tr class="det"><td colspan="5"><table><thead><tr><th>المكوّن</th><th>الوزن كجم</th><th>تكلفة الكيلو</th><th>التكلفة</th></tr></thead><tbody>${b.ing.map(g=>{const k=kilo(S.items[g.i]),o=S.items[g.i]?.name;return`<tr><td>${esc(ingName(g))}${g.as==='تيس'&&o?`<br><span class="m">بسعر ${esc(o)}</span>`:''}</td><td>${fm(g.w)}</td><td>${fm(k)}</td><td>${fm(g.w*k)}</td></tr>`}).join('')}${ex?`<tr><td>صحون وتوصيل</td><td></td><td></td><td>${fm(ex)}</td></tr>`:''}</tbody><tfoot><tr><td>الإجمالي</td><td>${fm(b.ing.reduce((s,g)=>s+g.w,0))}</td><td></td><td>${fm(r.cost)}</td></tr></tfoot></table>${strip(r)}<p class="key"><span><i style="background:var(--cost)"></i>التكلفة ${fm(r.cost)}</span><span><i style="background:var(--vat)"></i>صافي الضريبة ${fm(r.vat)}</span><span><i style="background:var(--${r.gain<0?'loss':'gain'})"></i>${r.gain<0?'الخسارة':'الربح'} ${fm(Math.abs(r.gain))}</span></p><div class="acts"><button class="pri" data-edit="${esc(b.id)}">تعديل البوكس</button><span class="m">${b.dishes?`عدد الصحون ${fm(b.dishes)}. `:''}${nd?`سعر البيع لهامش ${cfg().target}% هو ${fm(nd)} ريال.`:''}</span></div></td></tr>`;
 }
-function list(){
-  const bx=view==='boxes',norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase(),q=norm($('q').value.trim()),f=$('flt').value,o=by[view],T=$('list');
-  $('add').textContent=bx?'بوكس جديد':'مادة خام جديدة';$('what').textContent=bx?'اضغط على أي بوكس لتشوف مكوناته وتفاصيله. اضغط على عنوان العمود للترتيب.':'عدّل الشراء أو الهدر أو البيع من الجدول مباشرة، وكل البوكسات المرتبطة تتحدّث تلقائيًا. الأسعار للكيلو شامل الضريبة.';
+const list=()=>{table('items');table('boxes')};
+function table(view){
+  const bx=view==='boxes',norm=s=>s.replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase(),q=norm($('q-'+view).value.trim()),f=$('flt-'+view).value,o=by[view],T=$('t-'+view);
+  $('what-'+view).textContent=bx?'اضغط على البوكس لتشوف مكوناته. التكلفة محسوبة من المواد الخام.':'عدّل الخانات الصفراء، والبوكسات المرتبطة تتغيّر تلقائيًا. الأسعار للكيلو شامل الضريبة.';
   // after an edit, refresh the numbers in place so rows and focus stay where they are
   const now=JSON.stringify([view,o,q,f,ready,Object.keys(S.items)]);
-  if(!bx&&now===sig){T.querySelectorAll('tr[data-id]').forEach(t=>patch(t));return}sig=now;
+  if(!bx&&now===sig[view]){T.querySelectorAll('tr[data-id]').forEach(t=>patch(t));return}sig[view]=now;
   let L=all(view).map(x=>({x,r:bx?bRes(x):iRes(x)}));
   L=L.filter(({x,r})=>(!q||norm(x.name+(bx?' '+x.ing.map(ingName).join(' '):'')).includes(q))&&(!f||((bx||x.price)&&cls(r.mg)===f)));
   const val=({x,r},k)=>k==='name'?x.name:k in r&&k!=='price'?r[k]:x[k];
   L.sort((a,b)=>{if(!o)return a.x.o-b.x.o;const A=val(a,o[0]),B=val(b,o[0]);return(typeof A==='string'?A.localeCompare(B,'ar'):A-B)*o[1]});
-  T.className=bx?'bx':'it';
   const inp=(x,k)=>`<input id="c-${k}-${esc(x.id)}" data-k="${k}" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="${{buy:'سعر الشراء',waste:'نسبة الهدر',price:'سعر البيع'}[k]} ${esc(x.name)}" value="${cell(x,k)}" ${ready?'':'disabled'}>`;
-  T.innerHTML=`<thead><tr>${COLS[view].map(([k,l])=>`<th ${o?.[0]===k?`aria-sort="${o[1]>0?'ascending':'descending'}"`:''}><button data-s="${k}">${l}${o?.[0]===k?(o[1]>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${L.map(({x,r})=>bx
-    ?`<tr data-id="${esc(x.id)}"><td><button class="nm" aria-expanded="${shown.has(x.id)}">${esc(x.name)}</button></td><td>${fm(r.price)}</td><td>${fm(r.cost)}</td><td><span class="${r.gain<0?'l':''}">${fm(r.gain)}</span></td><td class="mg">${mgCell(x,r)}</td></tr>${shown.has(x.id)?detail(x,r):''}`
-    :`<tr data-id="${esc(x.id)}"><td><button class="nm" title="${usedBy(x.id)?'يدخل في '+nBox(usedBy(x.id)):'غير مستخدم في بوكس'}">${esc(x.name)}</button></td><td>${inp(x,'buy')}</td><td>${inp(x,'waste')}</td><td class="ck">${fm(r.cost)}</td><td>${inp(x,'price')}</td><td class="mg">${mgCell(x,r)}</td></tr>`).join('')||`<tr><td colspan="6" class="m">لا توجد نتائج. غيّر البحث أو التصفية.</td></tr>`}</tbody>`;
+  T.innerHTML=`<thead><tr>${COLS[view].map(([k,l])=>`<th ${o?.[0]===k?`aria-sort="${o[1]>0?'ascending':'descending'}"`:''}><button data-s="${k}">${l}${o?.[0]===k?(o[1]>0?' ↑':' ↓'):''}</button></th>`).join('')}</tr></thead><tbody>${L.map(({x,r},n)=>bx
+    ?`<tr data-id="${esc(x.id)}" class="${n%2?'z':''} ${hit.has(x.id)?'hit':''}"><td><button class="nm" aria-expanded="${shown.has(x.id)}">${esc(x.name)}</button></td><td>${fm(r.price)}</td><td>${fm(r.cost)}</td><td><span class="${r.gain<0?'l':''}">${fm(r.gain)}</span></td><td class="mg ${mgc(x,r)}">${mgCell(x,r)}</td></tr>${shown.has(x.id)?detail(x,r):''}`
+    :`<tr data-id="${esc(x.id)}" class="${n%2?'z':''}"><td><button class="nm" title="${usedBy(x.id)?'يدخل في '+nBox(usedBy(x.id)):'غير مستخدم في بوكس'}">${esc(x.name)}</button></td><td class="e">${inp(x,'buy')}</td><td class="e">${inp(x,'waste')}</td><td class="ck">${fm(r.cost)}</td><td class="e">${inp(x,'price')}</td><td class="mg ${mgc(x,r)}">${mgCell(x,r)}</td></tr>`).join('')||`<tr><td colspan="6" class="m">لا توجد نتائج. غيّر البحث أو التصفية.</td></tr>`}</tbody>`;
 }
 const cell=(x,k)=>{const n=k==='waste'?x.waste*100:x[k];return n?r2(n):''};
-function patch(tr,tmp){const x=tmp||S.items[tr.dataset.id];if(!x)return;const r=iRes(x);if(!tmp)tr.querySelector('.nm').textContent=x.name;tr.querySelector('.ck').innerHTML=fm(r.cost);tr.querySelector('.mg').innerHTML=mgCell(x,r);if(!tmp)tr.querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=cell(x,i.dataset.k)})}
+function patch(tr,tmp){const x=tmp||S.items[tr.dataset.id];if(!x)return;const r=iRes(x);if(!tmp)tr.querySelector('.nm').textContent=x.name;tr.querySelector('.ck').innerHTML=fm(r.cost);const m=tr.querySelector('.mg');m.innerHTML=mgCell(x,r);m.className='mg '+mgc(x,r);if(!tmp)tr.querySelectorAll('input').forEach(i=>{if(i!==document.activeElement)i.value=cell(x,i.dataset.k)})}
 const typed=t=>{const x=S.items[t.closest('tr').dataset.id],k=t.dataset.k,n=num(t.value);return{...x,[k]:k==='waste'?n/100:n}};
-function render(){build();head();list();for(const[k,i]of[['target','s-target'],['dish','s-dish'],['ship','s-ship'],['base','s-base']])if(document.activeElement!==$(i))$(i).value=cfg()[k];$('undo').disabled=!past.length;$('add').disabled=$('reset').disabled=!ready}
+function render(){build();head();list();for(const[k,i]of[['target','s-target'],['dish','s-dish'],['ship','s-ship'],['base','s-base']])if(document.activeElement!==$(i))$(i).value=cfg()[k];$('undo').disabled=!past.length;$('add-boxes').disabled=$('add-items').disabled=$('reset').disabled=!ready}
 const route=()=>route2(location.hash.slice(1));
-function route2(h){view=h==='items'?'items':'boxes';const st=h==='setup';$('v-list').hidden=st;$('v-setup').hidden=!st;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(st?'setup':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));list()}
+function route2(h){view=h==='items'?'items':'boxes';const st=h==='setup';$('v-list').hidden=st;$('p-boxes').style.display=view==='boxes'?'':'none';$('p-items').style.display=view==='items'?'':'none';$('v-setup').hidden=!st;document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+(st?'setup':view)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));list()}
 let tt;const toast=m=>{$('toast').textContent=m;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,3500)};
 
 let chain=Promise.resolve();
@@ -248,18 +261,20 @@ $('dup').onclick=()=>{draft={k:draft.k,x:draft.x,id:null,d:{...draft.d,name:draf
 $('del').onclick=()=>{const{k,id}=draft;if(k==='items'){const u=all('boxes').filter(b=>b.ing.some(g=>g.i===id)).length;if(u)return toast('لا يُحذف: مستخدم في '+count(u,'بوكس واحد','بوكسين','بوكسات','بوكس'))}
   put(k,id,{gone:true});shut();toast('حُذف. يمكنك الضغط على تراجع.')};
 $('x').onclick=shut;$('dlg').addEventListener('close',()=>draft=null);$('dlg').onclick=e=>{if(e.target===$('dlg'))shut()};
-$('chart').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;shown.add(id);$('q').value='';$('flt').value='';if(location.hash!=='#boxes')location.hash='boxes';route2('boxes');[...$('list').querySelectorAll('tr[data-id]')].find(x=>x.dataset.id===id)?.scrollIntoView({block:'center'})};
-$('list').onclick=e=>{const t=e.target,h=t.closest('[data-s]'),ed=t.closest('[data-edit]');
+$('chart').onclick=e=>{const b=e.target.closest('button');if(!b)return;const id=b.dataset.id;shown.add(id);$('q-boxes').value='';$('flt-boxes').value='';if(location.hash!=='#boxes')location.hash='boxes';route2('boxes');[...$('t-boxes').querySelectorAll('tr[data-id]')].find(x=>x.dataset.id===id)?.scrollIntoView({block:'center'})};
+let ht;
+for(const view of['boxes','items']){const T=$('t-'+view);
+T.onclick=e=>{const t=e.target,h=t.closest('[data-s]'),ed=t.closest('[data-edit]');
   if(ed)return open('boxes',ed.dataset.edit);
-  if(h){const k=h.dataset.s,o=by[view];by[view]=o?.[0]!==k?[k,1]:o[1]>0?[k,-1]:null;list();$('list').querySelector(`[data-s="${k}"]`).focus();return}
+  if(h){const k=h.dataset.s,o=by[view];by[view]=o?.[0]!==k?[k,1]:o[1]>0?[k,-1]:null;list();T.querySelector(`[data-s="${k}"]`).focus();return}
   const tr=t.closest('tr[data-id]');if(!tr)return;const id=tr.dataset.id;
   if(view==='items'){if(t.closest('.nm'))open('items',id);return}
-  shown.has(id)?shown.delete(id):shown.add(id);list();[...$('list').querySelectorAll('tr[data-id]')].find(x=>x.dataset.id===id)?.querySelector('.nm').focus()};
-$('list').addEventListener('input',e=>{if(e.target.dataset.k)patch(e.target.closest('tr'),typed(e.target))});
-$('list').addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const x=typed(t),old=S.items[x.id];t.value=cell(x,k);if(Math.abs(old[k]-x[k])<1e-9)return;put('items',x.id,strip2('items',x));const n=usedBy(x.id);toast(k==='price'?'تم الحفظ':n?'تم الحفظ وتحدّثت تكلفة '+nBox(n):'تم الحفظ. المادة غير مستخدمة في بوكس.')});
-$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k){e.preventDefault();const A=[...$('list').querySelectorAll(`input[data-k="${e.target.dataset.k}"]`)],n=A[A.indexOf(e.target)+1];n?(n.focus(),n.select()):e.target.blur()}});
-$('add').onclick=()=>open(view,null);
-$('q').oninput=$('flt').onchange=list;
+  shown.has(id)?shown.delete(id):shown.add(id);list();[...T.querySelectorAll('tr[data-id]')].find(x=>x.dataset.id===id)?.querySelector('.nm').focus()};
+T.addEventListener('input',e=>{if(e.target.dataset.k)patch(e.target.closest('tr'),typed(e.target))});
+T.addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const x=typed(t),old=S.items[x.id];t.value=cell(x,k);if(Math.abs(old[k]-x[k])<1e-9)return;if(k!=='price')all('boxes').forEach(b=>b.ing.some(g=>g.i===x.id)&&hit.add(b.id));put('items',x.id,strip2('items',x));clearTimeout(ht);ht=setTimeout(()=>hit.clear(),400);const n=usedBy(x.id);toast(k==='price'?'تم الحفظ':n?'تم الحفظ وتحدّثت تكلفة '+nBox(n):'تم الحفظ. المادة غير مستخدمة في بوكس.')});
+T.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.k){e.preventDefault();const A=[...T.querySelectorAll(`input[data-k="${e.target.dataset.k}"]`)],n=A[A.indexOf(e.target)+1];n?(n.focus(),n.select()):e.target.blur()}});
+$('add-'+view).onclick=()=>open(view,null);$('q-'+view).oninput=$('flt-'+view).onchange=()=>table(view);
+}
 for(const k of['target','dish','ship','base'])$('s-'+k).onchange=e=>{const v=k==='base'?e.target.value:num(e.target.value);e.target.blur();put('cfg','main',{...clean('cfg',cfg()),[k]:k==='target'?Math.min(v,80):v});render()};
 let sure=0;$('reset').onclick=e=>{if(Date.now()-sure>4000){sure=Date.now();e.target.textContent='اضغط ثانية لمسح كل التعديلات';setTimeout(()=>e.target.textContent='الرجوع لأرقام الملف',4000);return}sure=0;for(const k in base)for(const id of new Set([...Object.keys(over[k]),...Object.keys(pend[k])]))put(k,id,null);toast('رجعت أرقام الملف')};
 $('csv').onclick=async()=>{const c=x=>{x=String(x);if(/^[=+@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},R=[['النوع','الاسم','سعر البيع','التكلفة','الربح','نسبة الهامش %','الوزن كجم','المكونات']];
