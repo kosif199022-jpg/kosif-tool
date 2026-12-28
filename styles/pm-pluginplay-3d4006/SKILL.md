@@ -14,7 +14,7 @@ description: A 26 s pixel-art gag: a man on a cliff at a purple retro sunset thr
 - Reference aspect: 16:9 (1280×720)
 - Technologies named by the source: HTML
 - Creator's public prompt length: about 22 words (not reproduced here)
-- Popularity rank on source library: #98
+- Popularity rank on source library: #265
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

@@ -13,7 +13,7 @@ description: A 15 s showreel inside an editor HUD (corners, frame counter, 128 B
 - Published on source: 2026-09-25 · credited model: Opus 5.5 · effort: Max
 - Reference aspect: 16:9 (1280×720)
 - Creator's public prompt length: about 26 words (not reproduced here)
-- Popularity rank on source library: #67
+- Popularity rank on source library: #228
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

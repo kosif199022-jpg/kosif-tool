@@ -13,7 +13,7 @@ description: A 15-second rapid showreel that jumps roughly every second between 
 - Published on source: 2026-09-25 · credited model: Opus 5.5 · effort: High
 - Reference aspect: 16:9 (1280×720)
 - Creator's public prompt length: about 26 words (not reproduced here)
-- Popularity rank on source library: #49
+- Popularity rank on source library: #210
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

@@ -14,7 +14,7 @@ description: A 15-second launch film led by a glossy teal ball: it bounces on a 
 - Reference aspect: 16:9 (1920×1080)
 - Technologies named by the source: Canvas, GSAP
 - Creator's public prompt length: about 219 words (not reproduced here)
-- Popularity rank on source library: #127
+- Popularity rank on source library: #294
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

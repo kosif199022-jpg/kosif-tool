@@ -14,7 +14,7 @@ description: An 11-second 4:3 screen-capture tour of white web interfaces: it pu
 - Reference aspect: 4:3 (960×720)
 - Technologies named by the source: Remotion
 - Creator's public prompt length: about 179 words (not reproduced here)
-- Popularity rank on source library: #146
+- Popularity rank on source library: #88
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

@@ -19,7 +19,7 @@
     "h": 1350
   },
   "aspect_label": "4:5",
-  "rank": 233,
+  "rank": 105,
   "published": "2026-10-22",
   "model": null,
   "effort": null,
@@ -28,7 +28,7 @@
     "Remotion",
     "Three.js"
   ],
-  "source_prompt_words": 108,
+  "source_prompt_words": 112,
   "listed": true,
   "skill": "styles/pm-e1genqq-bedd90/SKILL.md",
   "playbooks": [

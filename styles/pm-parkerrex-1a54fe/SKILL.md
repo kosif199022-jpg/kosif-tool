@@ -14,7 +14,7 @@ description: A silent 18-second square terminal-style diagram of a token-bucket 
 - Reference aspect: 1:1 (1080×1080)
 - Technologies named by the source: Canvas
 - Creator's public prompt length: about 23 words (not reproduced here)
-- Popularity rank on source library: #161
+- Popularity rank on source library: #26
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

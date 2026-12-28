@@ -14,7 +14,7 @@ description: A 14-second square loop on warm light grey: one rounded black eleme
 - Reference aspect: 1:1 (1440×1440)
 - Technologies named by the source: CSS, Canvas, HTML
 - Creator's public prompt length: about 474 words (not reproduced here)
-- Popularity rank on source library: #74
+- Popularity rank on source library: #87
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

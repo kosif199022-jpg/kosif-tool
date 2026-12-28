@@ -13,7 +13,7 @@ description: A 10-second personal intro on near-black blue: a terminal compiles 
 - Published on source: 2026-09-25 · credited model: Opus 5.5 · effort: Max
 - Reference aspect: 16:9 (1280×720)
 - Creator's public prompt length: about 11 words (not reproduced here)
-- Popularity rank on source library: #209
+- Popularity rank on source library: #74
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

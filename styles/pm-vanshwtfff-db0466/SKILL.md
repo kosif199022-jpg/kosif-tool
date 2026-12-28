@@ -13,7 +13,7 @@ description: A 10-second royal-blue showreel of one-second motion lessons: 'MOTI
 - Published on source: 2026-09-26 · credited model: Opus 5.5 · effort: Max
 - Reference aspect: 16:9 (1280×720)
 - Creator's public prompt length: about 24 words (not reproduced here)
-- Popularity rank on source library: #279
+- Popularity rank on source library: #151
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

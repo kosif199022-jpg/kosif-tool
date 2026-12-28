@@ -14,7 +14,7 @@ description: A 23-second site promo on warm off-white: a virtual camera pulls ba
 - Reference aspect: 16:9 (1280×720)
 - Technologies named by the source: Remotion
 - Creator's public prompt length: about 690 words (not reproduced here)
-- Popularity rank on source library: #33
+- Popularity rank on source library: #194
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

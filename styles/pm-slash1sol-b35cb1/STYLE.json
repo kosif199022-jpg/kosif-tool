@@ -19,14 +19,14 @@
     "h": 1080
   },
   "aspect_label": "16:9",
-  "rank": 226,
+  "rank": 98,
   "published": "2026-10-25",
   "model": null,
   "effort": null,
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 117,
+  "source_prompt_words": 121,
   "listed": true,
   "skill": "styles/pm-slash1sol-b35cb1/SKILL.md",
   "playbooks": [

@@ -19,14 +19,14 @@
     "h": 1350
   },
   "aspect_label": "4:5",
-  "rank": 228,
+  "rank": 100,
   "published": "2026-10-20",
   "model": null,
   "effort": null,
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 111,
+  "source_prompt_words": 115,
   "listed": true,
   "skill": "styles/pm-francescoinweb3-bd5267/SKILL.md",
   "playbooks": [

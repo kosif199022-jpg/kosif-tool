@@ -13,7 +13,7 @@ description: A 42-second square investment-app promo in twelve numbered chapters
 - Published on source: 2026-09-26 · credited model: Opus 5.5 · effort: Max
 - Reference aspect: 1:1 (720×720)
 - Creator's public prompt length: about 17 words (not reproduced here)
-- Popularity rank on source library: #257
+- Popularity rank on source library: #129
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

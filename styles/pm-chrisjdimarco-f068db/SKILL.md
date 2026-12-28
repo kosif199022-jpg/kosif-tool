@@ -13,7 +13,7 @@ description: An 18 s scene of a red-armoured samurai in glowing line art before 
 - Published on source: 2026-09-24 · credited model: Opus 5.5 · effort: Max
 - Reference aspect: other (1920×1292)
 - Creator's public prompt length: about 32 words (not reproduced here)
-- Popularity rank on source library: #268
+- Popularity rank on source library: #140
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

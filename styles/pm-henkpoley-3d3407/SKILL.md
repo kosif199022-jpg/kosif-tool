@@ -14,7 +14,7 @@ description: A 69-second parody of an early-web portfolio page with a hire-me ma
 - Reference aspect: other (1152×720)
 - Technologies named by the source: HTML
 - Creator's public prompt length: about 37 words (not reproduced here)
-- Popularity rank on source library: #157
+- Popularity rank on source library: #22
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

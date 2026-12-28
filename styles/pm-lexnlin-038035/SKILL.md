@@ -14,7 +14,7 @@ description: A ~14.5-second vertical ad on pure white where a single coral starb
 - Reference aspect: 9:16 (1080×1920)
 - Technologies named by the source: SVG
 - Creator's public prompt length: about 168 words (not reproduced here)
-- Popularity rank on source library: #140
+- Popularity rank on source library: #307
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

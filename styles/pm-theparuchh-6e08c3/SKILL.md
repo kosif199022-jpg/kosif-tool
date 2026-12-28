@@ -14,7 +14,7 @@ description: A 38-second letterboxed teaser for a fictional game, built in code:
 - Reference aspect: 16:9 (1920×1080)
 - Technologies named by the source: Shaders
 - Creator's public prompt length: about 548 words (not reproduced here)
-- Popularity rank on source library: #88
+- Popularity rank on source library: #255
 
 Observe this exact reference before implementing when browser or video tools permit. Analyze sampled frames, scale, easing, transitions, framing, camera, acting, palette and typography. If you cannot watch it, say so; this guide alone does not prove visual similarity.
 

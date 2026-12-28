@@ -21,14 +21,14 @@
     "h": 1080
   },
   "aspect_label": "16:9",
-  "rank": 185,
+  "rank": 50,
   "published": "2026-09-26",
   "model": "Opus 5.5",
   "effort": "Max",
   "tech": [
     "Remotion"
   ],
-  "source_prompt_words": 106,
+  "source_prompt_words": 110,
   "listed": true,
   "skill": "styles/pm-anthonyriera-9b1b2a/SKILL.md",
   "playbooks": [
